@@ -7,7 +7,6 @@
 
 #include <CSFML/Graphics.h>
 #include <CSFML/System.h>
-#include <CSFML/System/Vector2.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -93,4 +92,6 @@ void init_button(button_t *buttons[BTN_COUNT], earth_t *earth)
                                      btn_functions[1]);
     buttons[RESET] = create_button("RESET", earth->btn_textures, &(sfVector2f){0.0, 48.0}, earth->font,
                                    btn_functions[2]);
+    buttons[SAVE] = create_button("SAVE", earth->btn_textures, &(sfVector2f){0.0, 96.0}, earth->font,
+                                  btn_functions[2]);
 }
