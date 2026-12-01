@@ -80,8 +80,8 @@ static button_t *create_button(char *text, button_texture_t *textures, sfVector2
 
 void init_button(button_t *buttons[BTN_COUNT], earth_t *earth)
 {
-    void (*btn_functions[3])(earth_t *earth) = {
-        btn_create_map, btn_go_menu, btn_reset
+    void (*btn_functions[4])(earth_t *earth) = {
+        btn_create_map, btn_go_menu, btn_reset, btn_save
     };
     
     buttons[CREATE_MAP] = create_button("CREATE MAP", earth->btn_textures, &(sfVector2f){
@@ -93,5 +93,5 @@ void init_button(button_t *buttons[BTN_COUNT], earth_t *earth)
     buttons[RESET] = create_button("RESET", earth->btn_textures, &(sfVector2f){0.0, 48.0}, earth->font,
                                    btn_functions[2]);
     buttons[SAVE] = create_button("SAVE", earth->btn_textures, &(sfVector2f){0.0, 96.0}, earth->font,
-                                  btn_functions[2]);
+                                  btn_functions[3]);
 }
