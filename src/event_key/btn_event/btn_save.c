@@ -27,6 +27,21 @@ static int find_nb_maps(void)
     return nb;
 }
 
+static void save_point(FILE *file, sphere_t *sphere)
+{
+    int index = 1;
+
+    fprintf(file, "%.4f\n", sphere->points[0]->spherical.x);
+    for (int i = 1; i < 18; i++) {
+        for (int j = 0; j < 36; j++) {
+            fprintf(file, "%.4f ", sphere->points[index]->spherical.x);
+            index++;
+        }
+        fprintf(file, "\n");
+    }
+    fprintf(file, "%.4f\n", sphere->points[613]->spherical.x);
+}
+
 void btn_save(earth_t *earth)
 {
     int nb = find_nb_maps();
@@ -34,6 +49,7 @@ void btn_save(earth_t *earth)
     snprintf(filename, sizeof(filename), "./maps/%d.earth.txt", nb);
     FILE *file = fopen(filename, "w");
     
-    fwrite("LTL\n", 4, 1,  file);
+    fprintf(file, "LTL\n");
+    save_point(file, earth->sphere);
     fclose(file);
 }
