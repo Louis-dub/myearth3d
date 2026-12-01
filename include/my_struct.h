@@ -50,6 +50,7 @@ typedef struct sphere_s {
     float rotation[3][3];
     int zoom;
     color_t colors[5];
+    char *filename;
 } sphere_t;
 
 typedef struct window_s {

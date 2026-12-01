@@ -21,5 +21,7 @@ void free_sphere(sphere_t *sphere)
     free(sphere->squares);
     for (int i = 0; i < 5; i++)
         sfTexture_destroy(sphere->colors[i].texture);
+    if (sphere->filename)
+        free(sphere->filename);
     free(sphere);
 }

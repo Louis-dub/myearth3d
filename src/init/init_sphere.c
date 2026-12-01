@@ -128,5 +128,6 @@ sphere_t *init_sphere(sfVector2u *size)
     sphere->squares = create_squares(sphere->points, sphere);
     init_axes(sphere, size);
     init_textures(sphere);
+    sphere->filename = NULL;
     return sphere;
 }

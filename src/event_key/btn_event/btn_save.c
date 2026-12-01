@@ -12,8 +12,9 @@
 
 #include "my_struct.h"
 
-static int find_nb_maps(void)
+static char *find_filename(void)
 {
+    char *filename = malloc(sizeof(char) * 64);
     DIR *dir = opendir("./maps");
     struct dirent *entry = readdir(dir);
     int nb = 0;
@@ -24,7 +25,8 @@ static int find_nb_maps(void)
         entry = readdir(dir);
     }
     closedir(dir);
-    return nb;
+    snprintf(filename, 64, "./maps/%d.earth.txt", nb);
+    return filename;
 }
 
 static void save_point(FILE *file, sphere_t *sphere)
@@ -44,11 +46,12 @@ static void save_point(FILE *file, sphere_t *sphere)
 
 void btn_save(earth_t *earth)
 {
-    int nb = find_nb_maps();
-    char filename[64];
-    snprintf(filename, sizeof(filename), "./maps/%d.earth.txt", nb);
+    char *filename = earth->sphere->filename
+        ? earth->sphere->filename
+        : find_filename();
     FILE *file = fopen(filename, "w");
     
+    earth->sphere->filename = filename;
     fprintf(file, "LTL\n");
     save_point(file, earth->sphere);
     fclose(file);
