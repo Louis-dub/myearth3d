@@ -62,7 +62,7 @@ static button_t **init_btn_maps(earth_t *earth)
         if (strstr(entry->d_name, ".earth.txt") != NULL) {
             btns[i] = create_button(entry->d_name, earth->btn_maps_text, &(sfVector2f){
                 earth->w->size.x / 2.0,
-                earth->w->size.y * 0.3 + (i * 85)
+                earth->w->size.y * 0.4 + (i * 85)
             }, earth->font, btn_create_map, MENU);
             i++;
         }
