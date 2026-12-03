@@ -26,8 +26,10 @@ square_t **create_squares(point_t **points, sphere_t *sphere);
 void init_textures(sphere_t *sphere);
 button_texture_t *load_btn_texture(void);
 button_texture_t *load_btn_maps_text(void);
+button_t *create_button(char *text, button_texture_t *textures, sfVector2f *pos, sfFont *font,
+                        void (*function)(earth_t*), screen_t screen);
 void init_button(button_t *buttons[BTN_COUNT], earth_t *earth);
-menu_t *init_menu(sfFont *font, sfVector2u *w_size, button_t *btn);
+menu_t *init_menu(sfFont *font, sfVector2u *w_size, earth_t *earth);
 
 // free
 void free_earth(earth_t *earth);

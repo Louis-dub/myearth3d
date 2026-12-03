@@ -9,6 +9,7 @@
 #include <CSFML/System.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/types.h>
 
 #include "my_functions.h"
 #include "my_struct.h"
@@ -65,8 +66,8 @@ static void pos_is_middle(button_t *btn)
     btn->rect = rect;
 }
 
-static button_t *create_button(char *text, button_texture_t *textures, sfVector2f *pos, sfFont *font,
-                               void (*function)(earth_t*))
+button_t *create_button(char *text, button_texture_t *textures, sfVector2f *pos, sfFont *font,
+                        void (*function)(earth_t*), screen_t screen)
 {
     button_t *button = malloc(sizeof(button_t));
 
@@ -77,7 +78,7 @@ static button_t *create_button(char *text, button_texture_t *textures, sfVector2
     button->base = sfSprite_create(textures->base_text);
     button->hover = sfSprite_create(textures->hover_text);
     button->click = sfSprite_create(textures->click_text);
-    if (strcmp("CREATE MAP", text) == 0)
+    if (screen == MENU)
         pos_is_middle(button);
     set_text(button, text, font);
     sfSprite_setPosition(button->base, button->position);
@@ -97,11 +98,11 @@ void init_button(button_t *buttons[BTN_COUNT], earth_t *earth)
     buttons[CREATE_MAP] = create_button("CREATE MAP", earth->btn_textures, &(sfVector2f){
         earth->w->size.x / 2.0,
         earth->w->size.y * 0.25
-    }, earth->font, btn_functions[0]);
+    }, earth->font, btn_functions[0], MENU);
     buttons[GO_MENU] = create_button("MENU", earth->btn_textures, &(sfVector2f){0.0, 0.0}, earth->font,
-                                     btn_functions[1]);
+                                     btn_functions[1], EDIT);
     buttons[RESET] = create_button("RESET", earth->btn_textures, &(sfVector2f){0.0, 48.0}, earth->font,
-                                   btn_functions[2]);
+                                   btn_functions[2], EDIT);
     buttons[SAVE] = create_button("SAVE", earth->btn_textures, &(sfVector2f){0.0, 96.0}, earth->font,
-                                  btn_functions[3]);
+                                  btn_functions[3], EDIT);
 }

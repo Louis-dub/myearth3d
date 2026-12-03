@@ -24,6 +24,6 @@ earth_t *init_earth(void)
     earth->btn_click = -1;
     earth->font = sfFont_createFromFile("assets/Minecraft.ttf");
     init_button(earth->buttons, earth);
-    earth->menu = init_menu(earth->font, &earth->w->size, earth->buttons[CREATE_MAP]);
+    earth->menu = init_menu(earth->font, &earth->w->size, earth);
     return earth;
 }
