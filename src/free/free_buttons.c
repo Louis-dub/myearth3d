@@ -14,7 +14,8 @@ void free_btn_text(button_texture_t *btn_texture)
 {
     sfTexture_destroy(btn_texture->base_text);
     sfTexture_destroy(btn_texture->click_text);
-    sfTexture_destroy(btn_texture->hover_text);
+    if (btn_texture->hover_text)
+        sfTexture_destroy(btn_texture->hover_text);
     free(btn_texture);
 }
 

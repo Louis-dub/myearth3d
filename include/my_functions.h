@@ -25,6 +25,7 @@ square_t *init_square(sfVector2i *p1, sfVector2i *p2, sfVector2i *p3, sfVector2i
 square_t **create_squares(point_t **points, sphere_t *sphere);
 void init_textures(sphere_t *sphere);
 button_texture_t *load_btn_texture(void);
+button_texture_t *load_btn_maps_text(void);
 void init_button(button_t *buttons[BTN_COUNT], earth_t *earth);
 menu_t *init_menu(sfFont *font, sfVector2u *w_size, button_t *btn);
 

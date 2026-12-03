@@ -24,6 +24,16 @@ button_texture_t *load_btn_texture(void)
     return btn_texture;
 }
 
+button_texture_t *load_btn_maps_text(void)
+{
+    button_texture_t *btn_maps_text = malloc(sizeof(button_texture_t));
+    
+    btn_maps_text->base_text = sfTexture_createFromFile("assets/map_b.png", NULL);
+    btn_maps_text->hover_text = sfTexture_createFromFile("assets/select_m.png", NULL);
+    btn_maps_text->click_text = btn_maps_text->hover_text;
+    return btn_maps_text;
+}
+
 static void set_text(button_t *button, char *text, sfFont *font)
 {
     sfFloatRect rect;

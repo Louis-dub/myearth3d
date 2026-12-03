@@ -87,6 +87,7 @@ typedef struct button_texture_s {
 typedef struct menu_s {
     sfText *title;
     button_t *btn_create;
+    button_t **btn_maps;
 } menu_t;
 
 typedef struct earth_s {
@@ -95,6 +96,7 @@ typedef struct earth_s {
     menu_t *menu;
     screen_t screen;
     button_texture_t *btn_textures;
+    button_texture_t *btn_maps_text;
     button_t *buttons[BTN_COUNT];
     int btn_click;
     sfFont *font;
