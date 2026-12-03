@@ -9,9 +9,13 @@
 #include <stdlib.h>
 
 #include "my_struct.h"
+#include "my_functions.h"
 
 void free_menu(menu_t *menu)
 {
     sfText_destroy(menu->title);
+    for (int i = 0; menu->btn_maps[i] != NULL; i++)
+        free_button(menu->btn_maps[i]);
+    free(menu->btn_maps);
     free(menu);
 }

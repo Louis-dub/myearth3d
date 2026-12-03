@@ -67,7 +67,8 @@ static button_t **init_btn_maps(earth_t *earth)
             i++;
         }
         entry = readdir(dir);
-    }    
+    }
+    closedir(dir);
     btns[nb] = NULL;
     return btns;
 }

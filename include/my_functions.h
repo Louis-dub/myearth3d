@@ -37,6 +37,7 @@ void free_window(window_t *w);
 void free_square(square_t *square);
 void free_sphere(sphere_t *sphere);
 void free_btn_text(button_texture_t *btn_texture);
+void free_button(button_t *btn);
 void free_buttons(button_t *buttons[BTN_COUNT]);
 void free_menu(menu_t *menu);
 
