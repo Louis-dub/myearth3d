@@ -39,11 +39,12 @@ static void set_text(button_t *button, char *text, sfFont *font)
 {
     sfFloatRect rect;
     sfFloatRect mid_btn = sfSprite_getLocalBounds(button->base);
+    sfColor color = strstr(text, ".earth.txt") != NULL ? sfWhite : sfBlack;
 
     button->text = sfText_create(font);
     sfText_setCharacterSize(button->text, 25);
     sfText_setString(button->text, text);
-    sfText_setFillColor(button->text, sfBlack);
+    sfText_setFillColor(button->text, color);
     rect = sfText_getLocalBounds(button->text);
     sfText_setOrigin(button->text, (sfVector2f){
         rect.size.x / 2.0,

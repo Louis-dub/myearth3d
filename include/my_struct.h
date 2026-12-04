@@ -64,6 +64,7 @@ typedef struct window_s {
     int touch_point;
     sfCursor *cursors[TYPE_COUNT];
     sfColor background[SCREEN_COUNT];
+    bool not_hand;
 } window_t;
 
 typedef struct button_s {
