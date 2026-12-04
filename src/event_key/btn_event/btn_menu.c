@@ -17,10 +17,13 @@
 void btn_create_map(earth_t *earth)
 {
     earth->screen = EDIT;
+    earth->sphere = init_sphere(&earth->w->size);
 }
 
 void btn_go_menu(earth_t *earth)
 {
     btn_reset(earth);
     earth->screen = MENU;
+    free_sphere(earth->sphere);
+    earth->sphere = NULL;
 }

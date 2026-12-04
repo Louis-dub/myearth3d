@@ -99,7 +99,7 @@ typedef struct earth_s {
     button_texture_t *btn_textures;
     button_texture_t *btn_maps_text;
     button_t *buttons[BTN_COUNT];
-    int btn_click;
+    button_t *btn_click;
     sfFont *font;
 } earth_t;
 

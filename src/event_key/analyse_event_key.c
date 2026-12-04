@@ -13,7 +13,7 @@
 #include "my_functions.h"
 #include "my_struct.h"
 
-static int check_btn_click(button_t *buttons[BTN_COUNT], window_t *w)
+static button_t *check_btn_click(earth_t *earth, window_t *w)
 {
     int x = w->event.mouseButton.position.x + w->set_view.x;
     int y = w->event.mouseButton.position.y + w->set_view.y;
@@ -21,14 +21,24 @@ static int check_btn_click(button_t *buttons[BTN_COUNT], window_t *w)
     int yb = 0;
 
     for (int i = 0; i < BTN_COUNT; i++) {
-        xb = buttons[i]->position.x;
-        yb = buttons[i]->position.y;
+        xb = earth->buttons[i]->position.x;
+        yb = earth->buttons[i]->position.y;
         if (xb <= x && x <= xb + 300 && yb <= y && y <= yb + 48) {
-            buttons[i]->display = buttons[i]->click;
-            return i;
+            earth->buttons[i]->display = earth->buttons[i]->click;
+            return earth->buttons[i];
         }
     }
-    return -1;
+    xb = 0;
+    yb = 0;
+    for (int i = 0; earth->menu->btn_maps[i]; i++) {
+        xb = earth->menu->btn_maps[i]->position.x;
+        yb = earth->menu->btn_maps[i]->position.y;
+        if (xb <= x && x <= xb + 300 && yb <= y && y <= yb + 48) {
+            earth->menu->btn_maps[i]->display = earth->menu->btn_maps[i]->click;
+            return earth->menu->btn_maps[i];
+        }
+    }
+    return NULL;
 }
 
 static void mouse_pressed(window_t *w, sphere_t *sphere, earth_t *earth)
@@ -38,8 +48,8 @@ static void mouse_pressed(window_t *w, sphere_t *sphere, earth_t *earth)
     int t = 0;
     int id = 0;
 
-    earth->btn_click = check_btn_click(earth->buttons, w);
-    if (earth->btn_click != -1)
+    earth->btn_click = check_btn_click(earth, w);
+    if (earth->btn_click)
         return;
     w->if_mouse_pressed = MAP;
     w->coor_mouse_pressed.x = x;
@@ -71,8 +81,8 @@ void analyse_event_key_mouse(earth_t *earth, window_t *w)
         mouse_pressed(w, earth->sphere, earth);
         break;
     case sfEvtMouseButtonReleased:
-        if (earth->btn_click != -1)
-            btn_released(earth->buttons[earth->btn_click], earth);
+        if (earth->btn_click)
+            btn_released(earth->btn_click, earth);
         w->if_mouse_pressed = NONE;
         break;
     case sfEvtMouseMoved:
@@ -80,7 +90,7 @@ void analyse_event_key_mouse(earth_t *earth, window_t *w)
             rotate_map(w, earth->sphere);
         if (w->if_mouse_pressed == POINT)
             move_point(w, earth->sphere);
-        if (w->if_mouse_pressed == NONE && earth->btn_click == -1) {
+        if (w->if_mouse_pressed == NONE && !earth->btn_click) {
             btn_hover(&w->event, earth->buttons, w, earth->screen);
             btn_maps_hover(earth->menu->btn_maps, &w->event, w);
         }

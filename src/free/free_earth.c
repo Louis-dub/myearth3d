@@ -14,7 +14,8 @@
 void free_earth(earth_t *earth)
 {
     free_window(earth->w);
-    free_sphere(earth->sphere);
+    if (earth->sphere)
+        free_sphere(earth->sphere);
     free_btn_text(earth->btn_textures);
     free_btn_text(earth->btn_maps_text);
     free_buttons(earth->buttons);

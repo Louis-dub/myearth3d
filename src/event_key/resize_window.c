@@ -43,5 +43,6 @@ void resize_window(window_t *w, sphere_t *sphere)
         (float){w->size.y / 2.0} + w->set_view.y});
     sfView_setSize(w->view, (sfVector2f){(float){w->size.x}, (float){w->size.y}});
     sfRenderWindow_setView(w->window, w->view);
-    recalculation(w, sphere);
+    if (sphere)
+        recalculation(w, sphere);
 }

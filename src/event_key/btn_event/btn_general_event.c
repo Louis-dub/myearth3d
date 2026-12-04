@@ -9,6 +9,7 @@
 #include <CSFML/System.h>
 #include <CSFML/Window.h>
 #include <stdbool.h>
+#include <stdlib.h>
 
 #include "my_functions.h"
 #include "my_struct.h"
@@ -17,7 +18,7 @@
 void btn_released(button_t *btn, earth_t *earth)
 {
     btn->display = btn->base;
-    earth->btn_click = -1;
+    earth->btn_click = NULL;
     btn->function(earth);
 }
 
