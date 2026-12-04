@@ -19,7 +19,7 @@ square_t **sort_squares(square_t **squares, int len);
 // init
 earth_t *init_earth(void);
 window_t *init_window(void);
-sphere_t *init_sphere(sfVector2u *size);
+sphere_t *init_sphere(sfVector2u *size, char *filename);
 square_t *init_square(sfVector2i *p1, sfVector2i *p2, sfVector2i *p3, sfVector2i *p4,
                       int i1, int i2, int i3, int i4, int fold, sphere_t *sphere);
 square_t **create_squares(point_t **points, sphere_t *sphere);
@@ -27,7 +27,7 @@ void init_textures(sphere_t *sphere);
 button_texture_t *load_btn_texture(void);
 button_texture_t *load_btn_maps_text(void);
 button_t *create_button(char *text, button_texture_t *textures, sfVector2f *pos, sfFont *font,
-                        void (*function)(earth_t*), screen_t screen);
+                        void (*function)(earth_t*, const char*), screen_t screen);
 void init_button(button_t *buttons[BTN_COUNT], earth_t *earth);
 menu_t *init_menu(sfFont *font, sfVector2u *w_size, earth_t *earth);
 
@@ -62,10 +62,10 @@ void btn_maps_hover(button_t **btn, sfEvent *event, window_t *w);
 void btn_released(button_t *btn, earth_t *earth);
 void set_pos_btn(button_t *buttons[BTN_COUNT], sfVector2f *set_view);
 // btn function
-void btn_create_map(earth_t *earth);
-void btn_reset(earth_t *earth);
-void btn_go_menu(earth_t *earth);
-void btn_save(earth_t *earth);
+void btn_create_map(earth_t *earth, const char *filename);
+void btn_reset(earth_t *earth, const char *filename);
+void btn_go_menu(earth_t *earth, const char *filename);
+void btn_save(earth_t *earth, const char *filename);
 
 // display
 void display_map(sfRenderWindow *w, sphere_t *sphere);

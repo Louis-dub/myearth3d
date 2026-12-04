@@ -50,7 +50,6 @@ typedef struct sphere_s {
     float rotation[3][3];
     int zoom;
     color_t colors[5];
-    char *filename;
 } sphere_t;
 
 typedef struct window_s {
@@ -73,7 +72,7 @@ typedef struct button_s {
     sfSprite *hover;
     sfSprite *click;
     sfSprite *display;
-    void (*function)(earth_t*);
+    void (*function)(earth_t*, const char*);
     sfVector2f position;
     sfVector2f og_pos;
     sfFloatRect rect;
@@ -101,6 +100,7 @@ typedef struct earth_s {
     button_t *buttons[BTN_COUNT];
     button_t *btn_click;
     sfFont *font;
+    char *filename;
 } earth_t;
 
 #endif

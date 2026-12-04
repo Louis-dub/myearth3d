@@ -21,5 +21,7 @@ void free_earth(earth_t *earth)
     free_buttons(earth->buttons);
     sfFont_destroy(earth->font);
     free_menu(earth->menu);
+    if (earth->filename)
+        free(earth->filename);
     free(earth);
 }

@@ -19,7 +19,7 @@ void btn_released(button_t *btn, earth_t *earth)
 {
     btn->display = btn->base;
     earth->btn_click = NULL;
-    btn->function(earth);
+    btn->function(earth, sfText_getString(btn->text));
 }
 
 void btn_hover(sfEvent *event, button_t *buttons[BTN_COUNT], window_t *w, screen_t mode)

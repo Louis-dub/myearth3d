@@ -68,7 +68,7 @@ static void pos_is_middle(button_t *btn)
 }
 
 button_t *create_button(char *text, button_texture_t *textures, sfVector2f *pos, sfFont *font,
-                        void (*function)(earth_t*), screen_t screen)
+                        void (*function)(earth_t*, const char*), screen_t screen)
 {
     button_t *button = malloc(sizeof(button_t));
 
@@ -92,7 +92,7 @@ button_t *create_button(char *text, button_texture_t *textures, sfVector2f *pos,
 
 void init_button(button_t *buttons[BTN_COUNT], earth_t *earth)
 {
-    void (*btn_functions[4])(earth_t *earth) = {
+    void (*btn_functions[4])(earth_t *earth, const char *filename) = {
         btn_create_map, btn_go_menu, btn_reset, btn_save
     };
     

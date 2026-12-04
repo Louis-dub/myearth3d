@@ -9,21 +9,32 @@
 #include <CSFML/System.h>
 #include <CSFML/Window.h>
 #include <stdbool.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
 
 #include "my_functions.h"
 #include "my_struct.h"
 #include "enums.h"
 
-void btn_create_map(earth_t *earth)
+void btn_create_map(earth_t *earth, const char *filename)
 {
     earth->screen = EDIT;
-    earth->sphere = init_sphere(&earth->w->size);
+    if (strcmp(filename, "CREATE MAP") == 0)
+        earth->sphere = init_sphere(&earth->w->size, NULL);
+    else {
+        earth->filename = malloc(64);
+        snprintf(earth->filename, 64, "./maps/%s", filename);
+        earth->sphere = init_sphere(&earth->w->size, earth->filename);
+    }
 }
 
-void btn_go_menu(earth_t *earth)
+void btn_go_menu(earth_t *earth, const char *filename)
 {
-    btn_reset(earth);
+    btn_reset(earth, filename);
     earth->screen = MENU;
     free_sphere(earth->sphere);
     earth->sphere = NULL;
+    if (earth->filename)
+        free(earth->filename);
 }

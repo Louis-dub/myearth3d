@@ -44,14 +44,14 @@ static void save_point(FILE *file, sphere_t *sphere)
     fprintf(file, "%.4f\n", sphere->points[613]->spherical.x);
 }
 
-void btn_save(earth_t *earth)
+void btn_save(earth_t *earth, const char *filename)
 {
-    char *filename = earth->sphere->filename
-        ? earth->sphere->filename
+    char *new_filename = earth->filename
+        ? earth->filename
         : find_filename();
-    FILE *file = fopen(filename, "w");
+    FILE *file = fopen(new_filename, "w");
     
-    earth->sphere->filename = filename;
+    earth->filename = new_filename;
     fprintf(file, "LTL\n");
     save_point(file, earth->sphere);
     fclose(file);

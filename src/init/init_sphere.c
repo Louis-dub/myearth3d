@@ -115,7 +115,7 @@ static void set_matrix_identity(float m[3][3])
             m[i][j] = i == j ? 1.0 : 0.0;
 }
 
-sphere_t *init_sphere(sfVector2u *size)
+sphere_t *init_sphere(sfVector2u *size, char *filename)
 {
     sphere_t *sphere = malloc(sizeof(sphere_t));
 
@@ -125,9 +125,8 @@ sphere_t *init_sphere(sfVector2u *size)
     sphere->angles.y = 0.0;
     sphere->zoom = 200;
     sphere->points = create_points(sphere->r, sphere, size);
+    init_textures(sphere);
     sphere->squares = create_squares(sphere->points, sphere);
     init_axes(sphere, size);
-    init_textures(sphere);
-    sphere->filename = NULL;
     return sphere;
 }
