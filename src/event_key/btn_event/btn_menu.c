@@ -35,6 +35,8 @@ void btn_go_menu(earth_t *earth, const char *filename)
     earth->screen = MENU;
     free_sphere(earth->sphere);
     earth->sphere = NULL;
-    if (earth->filename)
+    if (earth->filename) {
         free(earth->filename);
+        earth->filename = NULL;
+    }
 }

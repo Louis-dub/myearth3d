@@ -103,8 +103,9 @@ static point_t **create_points(float r, sphere_t *sphere, sfVector2u *size, char
             }
         }
         getline(&line, &len, file);
-        fclose(file);
         points[613] = create_point(atof(line), 180, 0, sphere, size);
+        free(line);
+        fclose(file);
     } else {
         points[0] = create_point(r, 0, 0, sphere, size);
         points[613] = create_point(r, 180, 0, sphere, size);
