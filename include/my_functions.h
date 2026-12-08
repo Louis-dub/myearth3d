@@ -71,6 +71,6 @@ void btn_save(earth_t *earth, const char *filename);
 void display_map(sfRenderWindow *w, sphere_t *sphere);
 void display_xyz(sfRenderWindow *w, sphere_t *sphere, sfVector2u size);
 void display_button(earth_t *earth);
-void display_menu(sfRenderWindow *w, menu_t *menu);
+void display_menu(sfRenderWindow *w, menu_t *menu, screen_t screen);
 
 #endif

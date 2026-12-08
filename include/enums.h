@@ -35,6 +35,7 @@ typedef enum type_square_s {
 
 typedef enum screen_s {
     MENU,
+    CREATE,
     EDIT,
     SCREEN_COUNT
 } screen_t;
