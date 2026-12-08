@@ -6,8 +6,6 @@
 */
 
 #include <CSFML/Graphics.h>
-#include <CSFML/Graphics/Sprite.h>
-#include <CSFML/Graphics/Text.h>
 #include <CSFML/System.h>
 #include <CSFML/Window.h>
 #include <stdbool.h>

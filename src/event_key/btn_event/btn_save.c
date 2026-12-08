@@ -7,27 +7,10 @@
 
 #include <dirent.h>
 #include <stdio.h>
-#include <string.h>
 #include <unistd.h>
 
 #include "my_struct.h"
-
-static char *find_filename(void)
-{
-    char *filename = malloc(sizeof(char) * 64);
-    DIR *dir = opendir("./maps");
-    struct dirent *entry = readdir(dir);
-    int nb = 0;
-    
-    while (entry != NULL) {
-        if (strstr(entry->d_name, ".earth.txt") != NULL)
-            nb++;
-        entry = readdir(dir);
-    }
-    closedir(dir);
-    snprintf(filename, 64, "./maps/%d.earth.txt", nb);
-    return filename;
-}
+#include "my_functions.h"
 
 static void save_point(FILE *file, sphere_t *sphere)
 {
@@ -46,13 +29,13 @@ static void save_point(FILE *file, sphere_t *sphere)
 
 void btn_save(earth_t *earth, const char *filename)
 {
-    char *new_filename = earth->filename
-        ? earth->filename
-        : find_filename();
-    FILE *file = fopen(new_filename, "w");
+    FILE *file = fopen(earth->filename, "w");
     
-    earth->filename = new_filename;
     fprintf(file, "LTL\n");
     save_point(file, earth->sphere);
     fclose(file);
+    for (int i = 0; earth->menu->btn_maps[i] != NULL; i++)
+        free_button(earth->menu->btn_maps[i]);
+    free(earth->menu->btn_maps);
+    earth->menu->btn_maps = init_btn_maps(earth);
 }

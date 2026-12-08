@@ -51,7 +51,7 @@ static int find_nb_file(void)
     return nb;
 }
 
-static button_t **init_btn_maps(earth_t *earth)
+button_t **init_btn_maps(earth_t *earth)
 {
     int nb = find_nb_file();
     button_t **btns = malloc(sizeof(button_t*) * (nb + 1));

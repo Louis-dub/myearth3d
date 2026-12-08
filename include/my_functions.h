@@ -30,6 +30,7 @@ button_t *create_button(char *text, button_texture_t *textures, sfVector2f *pos,
                         void (*function)(earth_t*, const char*), screen_t screen);
 void init_button(button_t *buttons[BTN_COUNT], earth_t *earth);
 menu_t *init_menu(sfFont *font, sfVector2u *w_size, earth_t *earth);
+button_t **init_btn_maps(earth_t *earth);
 
 // free
 void free_earth(earth_t *earth);
