@@ -29,6 +29,7 @@ void btn_create_map(earth_t *earth, const char *filename)
         }        
     } else {
         earth->screen = EDIT;
+        earth->filename = malloc(sizeof(char) * 64);
         snprintf(earth->filename, 64, "./maps/%s", filename);
         earth->sphere = init_sphere(&earth->w->size, earth->filename);
     }
@@ -40,5 +41,8 @@ void btn_go_menu(earth_t *earth, const char *filename)
     earth->screen = MENU;
     free_sphere(earth->sphere);
     earth->sphere = NULL;
-    earth->filename[0] = '\0';
+    if (earth->filename) {
+        free(earth->filename);
+        earth->filename = NULL;
+    }
 }

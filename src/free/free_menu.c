@@ -17,5 +17,6 @@ void free_menu(menu_t *menu)
     for (int i = 0; menu->btn_maps[i] != NULL; i++)
         free_button(menu->btn_maps[i]);
     free(menu->btn_maps);
+    sfRectangleShape_destroy(menu->input);
     free(menu);
 }
