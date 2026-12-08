@@ -88,6 +88,7 @@ typedef struct menu_s {
     sfText *title;
     button_t *btn_create;
     button_t **btn_maps;
+    sfRectangleShape *input;
 } menu_t;
 
 typedef struct earth_s {

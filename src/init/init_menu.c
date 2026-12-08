@@ -6,6 +6,7 @@
 */
 
 #include <CSFML/Graphics.h>
+#include <CSFML/System.h>
 #include <stdlib.h>
 #include <dirent.h>
 #include <string.h>
@@ -73,6 +74,23 @@ static button_t **init_btn_maps(earth_t *earth)
     return btns;
 }
 
+static sfRectangleShape *create_input(sfVector2u *w_size)
+{
+    sfRectangleShape *input = sfRectangleShape_create();
+    sfFloatRect rect;
+    
+    sfRectangleShape_setSize(input, (sfVector2f){600.0, 96.0});
+    sfRectangleShape_setFillColor(input, sfBlack);
+    sfRectangleShape_setOutlineColor(input, sfWhite);
+    sfRectangleShape_setOutlineThickness(input, 5.0);
+    sfRectangleShape_setOrigin(input, (sfVector2f){300.0, 48.0});
+    sfRectangleShape_setPosition(input, (sfVector2f){
+        w_size->x / 2.0,
+        w_size->y * 0.3
+    });
+    return input;
+}
+
 menu_t *init_menu(sfFont *font, sfVector2u *w_size, earth_t *earth)
 {
     menu_t *menu = malloc(sizeof(menu_t));
@@ -80,5 +98,6 @@ menu_t *init_menu(sfFont *font, sfVector2u *w_size, earth_t *earth)
     menu->btn_create = earth->buttons[CREATE_MAP];
     menu->btn_maps = init_btn_maps(earth);
     create_title(menu, font, w_size);
+    menu->input = create_input(w_size);
     return menu;
 }

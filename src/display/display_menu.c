@@ -21,5 +21,7 @@ void display_menu(sfRenderWindow *w, menu_t *menu, screen_t screen)
             sfRenderWindow_drawSprite(w, menu->btn_maps[i]->display, NULL);
             sfRenderWindow_drawText(w, menu->btn_maps[i]->text, NULL);
         }
+    } else {
+        sfRenderWindow_drawRectangleShape(w, menu->input, NULL);
     }
 }
