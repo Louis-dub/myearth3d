@@ -100,5 +100,6 @@ menu_t *init_menu(sfFont *font, sfVector2u *w_size, earth_t *earth)
     menu->btn_maps = init_btn_maps(earth);
     create_title(menu, font, w_size);
     menu->input = create_input(w_size);
+    menu->title_index = 0;
     return menu;
 }

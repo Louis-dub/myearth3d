@@ -7,6 +7,7 @@
 
 #include <CSFML/Graphics.h>
 #include <CSFML/Window.h>
+#include <CSFML/Window/Event.h>
 #include <stdbool.h>
 
 #include "enums.h"
@@ -33,7 +34,7 @@ static button_t *check_btn_click(earth_t *earth, window_t *w)
     for (int i = 0; earth->menu->btn_maps[i]; i++) {
         xb = earth->menu->btn_maps[i]->position.x;
         yb = earth->menu->btn_maps[i]->position.y;
-        if (xb <= x && x <= xb + 300 && yb <= y && y <= yb + 48) {
+        if (xb <= x && x <= xb + 545 && yb <= y && y <= yb + 75) {
             earth->menu->btn_maps[i]->display = earth->menu->btn_maps[i]->click;
             return earth->menu->btn_maps[i];
         }
@@ -51,6 +52,10 @@ static void mouse_pressed(window_t *w, sphere_t *sphere, earth_t *earth)
     earth->btn_click = check_btn_click(earth, w);
     if (earth->btn_click)
         return;
+    if (!sphere) {
+        w->if_mouse_pressed = NONE;
+        return;
+    }
     w->if_mouse_pressed = MAP;
     w->coor_mouse_pressed.x = x;
     w->coor_mouse_pressed.y = y;
@@ -98,6 +103,12 @@ void analyse_event_key_mouse(earth_t *earth, window_t *w)
         break;
     case sfEvtKeyPressed:
         move_map(earth, w->event.key.code);
+        if (earth->screen == CREATE)
+            create_map_name(earth, &w->event);
+        break;
+    case sfEvtTextEntered:
+        if (earth->screen == CREATE)
+            create_map_name(earth, &w->event);
         break;
     default:
         break;

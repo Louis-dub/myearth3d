@@ -20,11 +20,18 @@
 
 void btn_create_map(earth_t *earth, const char *filename)
 {
+    char tmp[64];
+
     if (strcmp(filename, "CREATE MAP") == 0) {
-        if (earth->screen == CREATE) {
+        if (earth->screen == CREATE && earth->menu->title_index != 0) {
             earth->screen = EDIT;
+            snprintf(tmp, 64, "./maps/%s.earth.txt", earth->filename);
+            snprintf(earth->filename, 64, "%s", tmp);
             earth->sphere = init_sphere(&earth->w->size, NULL);
         } else {
+            earth->menu->title_index = 0;
+            earth->filename = malloc(sizeof(char) * 64);
+            earth->filename[0] = '\0';
             earth->screen = CREATE;
         }        
     } else {
