@@ -96,6 +96,7 @@ menu_t *init_menu(sfFont *font, sfVector2u *w_size, earth_t *earth)
     menu_t *menu = malloc(sizeof(menu_t));
 
     menu->btn_create = earth->buttons[CREATE_MAP];
+    menu->btn_create_title = earth->buttons[CREATE_MAP_TITLE];
     menu->btn_maps = init_btn_maps(earth);
     create_title(menu, font, w_size);
     menu->input = create_input(w_size);

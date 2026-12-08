@@ -28,8 +28,8 @@ void btn_hover(sfEvent *event, button_t *buttons[BTN_COUNT], window_t *w, screen
     int y = event->mouseMove.position.y + w->set_view.y;
     int xb = 0;
     int yb = 0;
-    int start = mode == MENU || CREATE ? 0 : 1;
-    int end = mode == EDIT ? BTN_COUNT : 1;
+    int start = mode == MENU ? 0 : CREATE ? 1 : 2;
+    int end = mode == EDIT ? BTN_COUNT : CREATE ? 2 : 1;
 
     w->not_hand = true;
     for (int i = start; i < end; i++) {

@@ -100,6 +100,10 @@ void init_button(button_t *buttons[BTN_COUNT], earth_t *earth)
         earth->w->size.x / 2.0,
         earth->w->size.y * 0.25
     }, earth->font, btn_functions[0], MENU);
+    buttons[CREATE_MAP_TITLE] = create_button("CREATE MAP", earth->btn_textures, &(sfVector2f){
+        earth->w->size.x / 2.0,
+        earth->w->size.y * 0.9
+    }, earth->font, btn_functions[0], MENU);
     buttons[GO_MENU] = create_button("MENU", earth->btn_textures, &(sfVector2f){0.0, 0.0}, earth->font,
                                      btn_functions[1], EDIT);
     buttons[RESET] = create_button("RESET", earth->btn_textures, &(sfVector2f){0.0, 48.0}, earth->font,

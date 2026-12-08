@@ -92,7 +92,8 @@ void analyse_event_key_mouse(earth_t *earth, window_t *w)
             move_point(w, earth->sphere);
         if (w->if_mouse_pressed == NONE && !earth->btn_click) {
             btn_hover(&w->event, earth->buttons, w, earth->screen);
-            btn_maps_hover(earth->menu->btn_maps, &w->event, w);
+            if (earth->screen == MENU)
+                btn_maps_hover(earth->menu->btn_maps, &w->event, w);
         }
         break;
     case sfEvtKeyPressed:

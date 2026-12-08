@@ -6,6 +6,8 @@
 */
 
 #include <CSFML/Graphics.h>
+#include <CSFML/Graphics/Sprite.h>
+#include <CSFML/Graphics/Text.h>
 #include <CSFML/System.h>
 #include <CSFML/Window.h>
 #include <stdbool.h>
@@ -23,9 +25,9 @@ void btn_create_map(earth_t *earth, const char *filename)
         if (earth->screen == CREATE) {
             earth->screen = EDIT;
             earth->sphere = init_sphere(&earth->w->size, NULL);
-        } else
+        } else {
             earth->screen = CREATE;
-        
+        }        
     }
     else {
         earth->screen = EDIT;
