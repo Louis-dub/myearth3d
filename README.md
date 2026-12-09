@@ -2,7 +2,7 @@
 This project is an extension of the [myworld](https://github.com/Louis-dub/myworld) project, in which the edited map is no longer flat but spherical.
 This project will also add more editing options.
 
-## Feature (v.3.0)
+## Feature (v.3.1)
 - Display sphere
 - Zoom
 - Resize the window
@@ -11,6 +11,7 @@ This project will also add more editing options.
 - Move points
 - Reset view
 - Menu
+- Create / Save your own maps
 
 ## Overview
 
