@@ -21,8 +21,8 @@ int launch_window(void)
         sfRenderWindow_clear(earth->w->window, earth->w->background[earth->screen]);
         while (sfRenderWindow_pollEvent(earth->w->window, &earth->w->event))
             analyse_event(earth, earth->w);
-        if (earth->screen == MENU)
-            display_menu(earth->w->window, earth->menu);
+        if (earth->screen == MENU || earth->screen == CREATE)
+            display_menu(earth->w->window, earth->menu, earth->screen);
         else {
             display_map(earth->w->window, earth->sphere);
             display_button(earth);

@@ -63,6 +63,7 @@ typedef struct window_s {
     int touch_point;
     sfCursor *cursors[TYPE_COUNT];
     sfColor background[SCREEN_COUNT];
+    bool not_hand;
 } window_t;
 
 typedef struct button_s {
@@ -71,7 +72,7 @@ typedef struct button_s {
     sfSprite *hover;
     sfSprite *click;
     sfSprite *display;
-    void (*function)(earth_t*);
+    void (*function)(earth_t*, const char*);
     sfVector2f position;
     sfVector2f og_pos;
     sfFloatRect rect;
@@ -86,6 +87,11 @@ typedef struct button_texture_s {
 typedef struct menu_s {
     sfText *title;
     button_t *btn_create;
+    button_t *btn_create_title;
+    button_t **btn_maps;
+    sfRectangleShape *input;
+    sfText *name;
+    int title_index;
 } menu_t;
 
 typedef struct earth_s {
@@ -94,9 +100,11 @@ typedef struct earth_s {
     menu_t *menu;
     screen_t screen;
     button_texture_t *btn_textures;
+    button_texture_t *btn_maps_text;
     button_t *buttons[BTN_COUNT];
-    int btn_click;
+    button_t *btn_click;
     sfFont *font;
+    char *filename;
 } earth_t;
 
 #endif

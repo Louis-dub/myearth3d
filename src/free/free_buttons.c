@@ -13,12 +13,16 @@
 void free_btn_text(button_texture_t *btn_texture)
 {
     sfTexture_destroy(btn_texture->base_text);
-    sfTexture_destroy(btn_texture->click_text);
-    sfTexture_destroy(btn_texture->hover_text);
+    if (btn_texture->hover_text == btn_texture->click_text)
+        sfTexture_destroy(btn_texture->hover_text);
+    else {
+        sfTexture_destroy(btn_texture->hover_text);
+        sfTexture_destroy(btn_texture->click_text);
+    }
     free(btn_texture);
 }
 
-static void free_button(button_t *btn)
+void free_button(button_t *btn)
 {
     sfText_destroy(btn->text);
     sfSprite_destroy(btn->base);

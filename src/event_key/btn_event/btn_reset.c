@@ -27,7 +27,7 @@ static void reset_point(point_t *point)
     };
 }
 
-void btn_reset(earth_t *earth)
+void btn_reset(earth_t *earth, const char *filename)
 {
     earth->w->set_view.x = 0.0;
     earth->w->set_view.y = 0.0;

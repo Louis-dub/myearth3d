@@ -6,17 +6,15 @@
 */
 
 #include <CSFML/Graphics.h>
-#include <CSFML/Graphics/Sprite.h>
-#include <CSFML/Graphics/Text.h>
-#include <CSFML/System/Vector2.h>
+#include <CSFML/System.h>
 
 #include "my_functions.h"
 #include "my_struct.h"
 
-static void replace_btn(button_t *btn, sfVector2u *size)
+static void replace_btn(button_t *btn, sfVector2u *size, float y)
 {
     btn->position.x = (size->x / 2.0) - (btn->rect.size.x / 2.0);
-    btn->position.y = (size->y * 0.25) - (btn->rect.size.y / 2.0);
+    btn->position.y = y - (btn->rect.size.y / 2.0);
     sfSprite_setPosition(btn->base, btn->position);
     sfSprite_setPosition(btn->hover, btn->position);
     sfSprite_setPosition(btn->click, btn->position);
@@ -32,7 +30,15 @@ void replace_menu_element(menu_t *menu, sfVector2u *size)
         size->x / 2.0,
         size->y * 0.1
     });
-    replace_btn(menu->btn_create, size);
+    replace_btn(menu->btn_create, size, size->y * 0.25);
+    replace_btn(menu->btn_create_title, size, size->y * 0.9);
+    sfRectangleShape_setPosition(menu->input, (sfVector2f){
+        size->x / 2.0,
+        size->y * 0.3
+    });
+    set_text_pos(menu->name, size);
+    for (int i = 0; menu->btn_maps[i] != NULL; i++)
+        replace_btn(menu->btn_maps[i], size, (size->y * 0.4) + (i * 85));
 }
 
 void resize_window(window_t *w, sphere_t *sphere)
@@ -43,5 +49,6 @@ void resize_window(window_t *w, sphere_t *sphere)
         (float){w->size.y / 2.0} + w->set_view.y});
     sfView_setSize(w->view, (sfVector2f){(float){w->size.x}, (float){w->size.y}});
     sfRenderWindow_setView(w->window, w->view);
-    recalculation(w, sphere);
+    if (sphere)
+        recalculation(w, sphere);
 }

@@ -17,12 +17,14 @@ earth_t *init_earth(void)
     earth_t *earth = malloc(sizeof(earth_t));
 
     earth->w = init_window();
-    earth->sphere = init_sphere(&earth->w->size);
+    earth->sphere = NULL;
     earth->screen = MENU;
     earth->btn_textures = load_btn_texture();
-    earth->btn_click = -1;
+    earth->btn_maps_text = load_btn_maps_text();
+    earth->btn_click = NULL;
     earth->font = sfFont_createFromFile("assets/Minecraft.ttf");
     init_button(earth->buttons, earth);
-    earth->menu = init_menu(earth->font, &earth->w->size, earth->buttons[CREATE_MAP]);
+    earth->menu = init_menu(earth->font, &earth->w->size, earth);
+    earth->filename = NULL;
     return earth;
 }

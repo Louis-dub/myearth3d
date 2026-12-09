@@ -16,8 +16,10 @@ typedef enum cursor_type_s {
 
 typedef enum button_click_s {
     CREATE_MAP,
+    CREATE_MAP_TITLE,
     GO_MENU,
     RESET,
+    SAVE,
     BTN_COUNT
 } button_click_t;
 
@@ -34,6 +36,7 @@ typedef enum type_square_s {
 
 typedef enum screen_s {
     MENU,
+    CREATE,
     EDIT,
     SCREEN_COUNT
 } screen_t;

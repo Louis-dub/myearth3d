@@ -7,8 +7,11 @@
 
 #include <CSFML/Graphics.h>
 #include <CSFML/System.h>
+#include <stddef.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include <string.h>
 
 #include "my_functions.h"
 #include "my_struct.h"
@@ -76,17 +79,41 @@ static point_t *create_point(float r, float theta, float phi, sphere_t *sphere, 
     return point;
 }
 
-static point_t **create_points(float r, sphere_t *sphere, sfVector2u *size)
+static point_t **create_points(float r, sphere_t *sphere, sfVector2u *size, char *filename)
 {
     point_t **points = malloc(sizeof(point_t*) * 614);
     int index = 1;
 
-    points[0] = create_point(r, 0, 0, sphere, size);
-    points[613] = create_point(r, 180, 0, sphere, size);
-    for (int i = 1; i < 18; i++) {
-        for (int j = 0; j < 36; j++) {
-            points[index] = create_point(r, i * 10, j * 10, sphere, size);
-            index++;
+    if (filename) {
+        FILE *file = fopen(filename, "r");
+        char *line = NULL;
+        size_t len = 0;
+        char ray[8];
+
+        ray[7] = '\0';
+        getline(&line, &len, file);
+        getline(&line, &len, file);
+        points[0] = create_point(atof(line), 0, 0, sphere, size);
+        for (int i = 1; i < 18; i++) {
+            getline(&line, &len, file);
+            for (int j = 0; j < 36; j++) {
+                memcpy(ray, line + j * 7, 7);
+                points[index] = create_point(atof(ray), i * 10, j * 10, sphere, size);
+                index++;
+            }
+        }
+        getline(&line, &len, file);
+        points[613] = create_point(atof(line), 180, 0, sphere, size);
+        free(line);
+        fclose(file);
+    } else {
+        points[0] = create_point(r, 0, 0, sphere, size);
+        points[613] = create_point(r, 180, 0, sphere, size);
+        for (int i = 1; i < 18; i++) {
+            for (int j = 0; j < 36; j++) {
+                points[index] = create_point(r, i * 10, j * 10, sphere, size);
+                index++;
+            }
         }
     }
     return points;
@@ -115,7 +142,7 @@ static void set_matrix_identity(float m[3][3])
             m[i][j] = i == j ? 1.0 : 0.0;
 }
 
-sphere_t *init_sphere(sfVector2u *size)
+sphere_t *init_sphere(sfVector2u *size, char *filename)
 {
     sphere_t *sphere = malloc(sizeof(sphere_t));
 
@@ -124,9 +151,9 @@ sphere_t *init_sphere(sfVector2u *size)
     sphere->angles.x = 0.0;
     sphere->angles.y = 0.0;
     sphere->zoom = 200;
-    sphere->points = create_points(sphere->r, sphere, size);
+    sphere->points = create_points(sphere->r, sphere, size, filename);
+    init_textures(sphere);
     sphere->squares = create_squares(sphere->points, sphere);
     init_axes(sphere, size);
-    init_textures(sphere);
     return sphere;
 }

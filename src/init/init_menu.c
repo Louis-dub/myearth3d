@@ -6,8 +6,13 @@
 */
 
 #include <CSFML/Graphics.h>
+#include <CSFML/System.h>
 #include <stdlib.h>
+#include <dirent.h>
+#include <string.h>
 
+#include "enums.h"
+#include "my_functions.h"
 #include "my_struct.h"
 
 static void create_title(menu_t *menu, sfFont *font, sfVector2u *w_size)
@@ -31,11 +36,73 @@ static void create_title(menu_t *menu, sfFont *font, sfVector2u *w_size)
     });    
 }
 
-menu_t *init_menu(sfFont *font, sfVector2u *w_size, button_t *btn)
+static int find_nb_file(void)
+{
+    DIR *dir = opendir("./maps");
+    struct dirent *entry = readdir(dir);
+    int nb = 0;
+    
+    while (entry != NULL) {
+        if (strstr(entry->d_name, ".earth.txt") != NULL)
+            nb++;
+        entry = readdir(dir);
+    }
+    closedir(dir);
+    return nb;
+}
+
+button_t **init_btn_maps(earth_t *earth)
+{
+    int nb = find_nb_file();
+    button_t **btns = malloc(sizeof(button_t*) * (nb + 1));
+    DIR *dir = opendir("./maps");
+    struct dirent *entry = readdir(dir);
+    int i = 0;    
+    
+    while (entry != NULL) {
+        if (strstr(entry->d_name, ".earth.txt") != NULL) {
+            btns[i] = create_button(entry->d_name, earth->btn_maps_text, &(sfVector2f){
+                earth->w->size.x / 2.0,
+                earth->w->size.y * 0.4 + (i * 85)
+            }, earth->font, btn_create_map, MENU);
+            i++;
+        }
+        entry = readdir(dir);
+    }
+    closedir(dir);
+    btns[nb] = NULL;
+    return btns;
+}
+
+static sfRectangleShape *create_input(sfVector2u *w_size)
+{
+    sfRectangleShape *input = sfRectangleShape_create();
+    sfFloatRect rect;
+    
+    sfRectangleShape_setSize(input, (sfVector2f){600.0, 96.0});
+    sfRectangleShape_setFillColor(input, sfBlack);
+    sfRectangleShape_setOutlineColor(input, sfWhite);
+    sfRectangleShape_setOutlineThickness(input, 5.0);
+    sfRectangleShape_setOrigin(input, (sfVector2f){300.0, 48.0});
+    sfRectangleShape_setPosition(input, (sfVector2f){
+        w_size->x / 2.0,
+        w_size->y * 0.3
+    });
+    return input;
+}
+
+menu_t *init_menu(sfFont *font, sfVector2u *w_size, earth_t *earth)
 {
     menu_t *menu = malloc(sizeof(menu_t));
 
-    menu->btn_create = btn;
+    menu->btn_create = earth->buttons[CREATE_MAP];
+    menu->btn_create_title = earth->buttons[CREATE_MAP_TITLE];
+    menu->btn_maps = init_btn_maps(earth);
     create_title(menu, font, w_size);
+    menu->input = create_input(w_size);
+    menu->name = sfText_create(earth->font);
+    menu->title_index = 0;
+    sfText_setFillColor(menu->name, sfWhite);
+    sfText_setCharacterSize(menu->name, 40);
     return menu;
 }
