@@ -20,8 +20,10 @@ static button_t *check_btn_click(earth_t *earth, window_t *w)
     int y = w->event.mouseButton.position.y + w->set_view.y;
     int xb = 0;
     int yb = 0;
+    int start = earth->screen == MENU ? 0 : CREATE ? 1 : 2;
+    int end = earth->screen == EDIT ? BTN_COUNT : CREATE ? 2 : 1;
 
-    for (int i = 0; i < BTN_COUNT; i++) {
+    for (int i = start; i < end; i++) {
         xb = earth->buttons[i]->position.x;
         yb = earth->buttons[i]->position.y;
         if (xb <= x && x <= xb + 300 && yb <= y && y <= yb + 48) {
@@ -31,14 +33,15 @@ static button_t *check_btn_click(earth_t *earth, window_t *w)
     }
     xb = 0;
     yb = 0;
-    for (int i = 0; earth->menu->btn_maps[i]; i++) {
-        xb = earth->menu->btn_maps[i]->position.x;
-        yb = earth->menu->btn_maps[i]->position.y;
-        if (xb <= x && x <= xb + 545 && yb <= y && y <= yb + 75) {
-            earth->menu->btn_maps[i]->display = earth->menu->btn_maps[i]->click;
-            return earth->menu->btn_maps[i];
+    if (earth->screen == MENU)
+        for (int i = 0; earth->menu->btn_maps[i]; i++) {
+            xb = earth->menu->btn_maps[i]->position.x;
+            yb = earth->menu->btn_maps[i]->position.y;
+            if (xb <= x && x <= xb + 545 && yb <= y && y <= yb + 75) {
+                earth->menu->btn_maps[i]->display = earth->menu->btn_maps[i]->click;
+                return earth->menu->btn_maps[i];
+            }
         }
-    }
     return NULL;
 }
 
