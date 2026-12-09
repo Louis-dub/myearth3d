@@ -30,6 +30,7 @@ void btn_create_map(earth_t *earth, const char *filename)
             earth->menu->title_index = 0;
             earth->filename = malloc(sizeof(char) * 64);
             earth->filename[0] = '\0';
+            sfText_setString(earth->menu->name, "");
             earth->screen = CREATE;
         }        
     } else {

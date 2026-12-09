@@ -5,10 +5,24 @@
 ** Analyse key event for create map name
 */
 
+#include <CSFML/Graphics.h>
 #include <CSFML/Window.h>
-#include <stdio.h>
 
 #include "my_struct.h"
+
+void set_text_pos(sfText *name, sfVector2u *size)
+{
+    sfFloatRect rect = sfText_getLocalBounds(name);
+    
+    sfText_setOrigin(name, (sfVector2f){
+        rect.size.x / 2.0,
+        rect.size.y / 2.0
+    });
+    sfText_setPosition(name, (sfVector2f){
+        size->x / 2.0,
+        size->y * 0.3
+    });
+}
 
 void create_map_name(earth_t *earth, sfEvent *event)
 {
@@ -23,5 +37,6 @@ void create_map_name(earth_t *earth, sfEvent *event)
         earth->menu->title_index--;
         earth->filename[earth->menu->title_index] = '\0';
     }
-    printf("filename: %s\n", earth->filename);
+    sfText_setString(earth->menu->name, earth->filename);
+    set_text_pos(earth->menu->name, &earth->w->size);
 }

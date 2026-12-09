@@ -90,6 +90,7 @@ typedef struct menu_s {
     button_t *btn_create_title;
     button_t **btn_maps;
     sfRectangleShape *input;
+    sfText *name;
     int title_index;
 } menu_t;
 

@@ -58,6 +58,7 @@ void rotate_map(window_t *w, sphere_t *sphere);
 void move_point(window_t *w, sphere_t *sphere);
 void move_map(earth_t *earth, sfKeyCode code);
 void create_map_name(earth_t *earth, sfEvent *event);
+void set_text_pos(sfText *name, sfVector2u *size);
 // btn_event
 void btn_hover(sfEvent *event, button_t *buttons[BTN_COUNT], window_t *w, screen_t mode);
 void btn_maps_hover(button_t **btn, sfEvent *event, window_t *w);
