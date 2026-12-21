@@ -40,7 +40,7 @@ static square_points_t *create_square_points(int i0, int i1, int i2, int i3)
     return square_point;
 }
 
-static square_points_t **create_square_points_list(point_t *points, sphere_t *sphere)
+static square_points_t **create_square_points_list(point_t **points, sphere_t *sphere)
 {
     square_points_t **square_points = malloc(sizeof(square_points_t*) * 648);
     int  index = 0;
@@ -156,7 +156,7 @@ sphere_t *init_sphere(sfVector2u *size, char *filename)
     sphere->zoom = 200;
     sphere->points = create_points(sphere->r, sphere, size, filename);
     init_textures(sphere);
-    sphere->squares = create_squares(sphere->points, sphere);
+    sphere->square_points = create_square_points_list(sphere->points, sphere);
     init_axes(sphere, size);
     return sphere;
 }
