@@ -63,44 +63,8 @@ static square_points_t **create_square_points_list(point_t *points, sphere_t *sp
         square_points[index] = create_square_points(613, i, i + 1 == 613 ? 577 : i + 1, -1);
         index++;
     }
-    return square_points;
-}
-
-square_t **create_squares(point_t **points, sphere_t *sphere)
-{
-    square_t **squares = malloc(sizeof(square_t*) * 648);
-    int index = 0;
-    int p[4] = {0, 0, 0, 0};
-
-    for (int i = 1; i < 37; i++) {
-        squares[index] = init_square(&points[0]->screen, &points[i]->screen, &points[i % 36 + 1]->screen, NULL,
-                                     0, i, i % 36 + 1, 0, 0, sphere);
-        index++;
-    }
-    for (int i = 0; i < 16; i++) {
-        for (int j = 0; j < 36; j++) {
-            int id = 1 + i * 36 + j;
-            p[0] = id;
-            p[1] = id + 1 - (j / 35 * 36);
-            p[2] = id + 36 + 1 - (j / 35 * 36);
-            p[3] = id + 36;
-            squares[index] = init_square(&points[p[0]]->screen, &points[p[1]]->screen, &points[p[2]]->screen, &points[p[3]]->screen,
-                                         p[0], p[1], p[2], p[3], find_fold(
-                                                                               points[p[0]]->spherical.x,
-                                                                               points[p[1]]->spherical.x,
-                                                                               points[p[2]]->spherical.x,
-                                                                               points[p[3]]->spherical.x
-                                                                           ), sphere);
-            index++;
-        }
-    }
-    for (int i = 577; i < 613; i++) {
-        squares[index] = init_square(&points[613]->screen, &points[i]->screen, &points[i + 1 == 613 ? 577 : i + 1]->screen, NULL,
-                                     613, i, i + 1 == 613 ? 577 : i + 1, 0, 0, sphere);
-        index++;
-    }
-    depth(squares, sphere);
-    return sort_squares(squares, 648);
+    depth(square_points, sphere);
+    return sort_squares(square_points, 648);
 }
 
 static point_t *create_point(float r, float theta, float phi, sphere_t *sphere, sfVector2u *size)

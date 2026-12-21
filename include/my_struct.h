@@ -38,6 +38,7 @@ typedef struct square_s {
 typedef struct square_points_s {
     type_square_t type;
     int ids[4];
+    float depth;
 } square_points_t;
 
 typedef struct point_s {

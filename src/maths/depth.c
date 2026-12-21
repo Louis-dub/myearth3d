@@ -30,35 +30,35 @@ static float depth_calculation(point_t **ps, int nb)
     return d;
 }
 
-static void depth_square(square_t *square, point_t **points)
+static void depth_square(square_points_t *square_point, point_t **points)
 {
     point_t *ps[4] = {
-        points[square->ids[0]],
-        points[square->ids[1]],
-        points[square->ids[2]],
-        points[square->ids[3]]
+        points[square_point->ids[0]],
+        points[square_point->ids[1]],
+        points[square_point->ids[2]],
+        points[square_point->ids[3]]
     };
 
-    square->depth = depth_calculation(ps, 4);
+    square_point->depth = depth_calculation(ps, 4);
 }
 
-static void depth_triangle(square_t *square, point_t **points)
+static void depth_triangle(square_points_t *square_point, point_t **points)
 {
     point_t *ps[3] = {
-        points[square->ids[0]],
-        points[square->ids[1]],
-        points[square->ids[2]]
+        points[square_point->ids[0]],
+        points[square_point->ids[1]],
+        points[square_point->ids[2]]
     };
 
-    square->depth = depth_calculation(ps, 3);
+    square_point->depth = depth_calculation(ps, 3);
 }
 
-void depth(square_t **squares, sphere_t *sphere)
+void depth(square_points_t **square_points, sphere_t *sphere)
 {
     for (int i = 0; i < 648; i++) {
-        if (squares[i]->type == SQUARE)
-            depth_square(squares[i], sphere->points);
+        if (square_points[i]->type == SQUARE)
+            depth_square(square_points[i], sphere->points);
         else
-            depth_triangle(squares[i], sphere->points);
+            depth_triangle(square_points[i], sphere->points);
     }
 }

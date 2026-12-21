@@ -14,7 +14,7 @@
 // src
 int launch_window(void);
 void analyse_event(earth_t *earth, window_t *w);
-square_t **sort_squares(square_t **squares, int len);
+square_points_t **sort_squares(square_points_t **square_points, int len);
 
 // init
 earth_t *init_earth(void);
@@ -47,7 +47,7 @@ sfVector2i project_iso_point(sfVector3f *cartesian, sphere_t *sphere, sfVector2u
 void recalculation(window_t *w, sphere_t *sphere);
 void apply_rotation(sphere_t *sphere);
 void set_cartesian(sfVector3f *cartesian, sfVector3f *rotate_cartesian, sphere_t *sphere);
-void depth(square_t **squares, sphere_t *sphere);
+void depth(square_points_t **square_points, sphere_t *sphere);
 
 // event_key
 void analyse_event_key_mouse(earth_t *earth, window_t *w);
