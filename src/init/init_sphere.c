@@ -2,7 +2,7 @@
 ** DUBOIS PROJECT, 2026
 ** myearth3d
 ** File description:
-** Calculate cartseian coordonates
+** Init sphere
 */
 
 #include <CSFML/Graphics.h>
@@ -13,6 +13,7 @@
 #include <math.h>
 #include <string.h>
 
+#include "enums.h"
 #include "my_functions.h"
 #include "my_struct.h"
 
@@ -25,6 +26,44 @@ static int find_fold(float r1, float r2, float r3, float r4)
     if (r3 >= r4)
         return 1;
     return 0;
+}
+
+static square_points_t *create_square_points(int i0, int i1, int i2, int i3)
+{
+    square_points_t *square_point = malloc(sizeof(square_points_t));
+    
+    square_point->type = i3 == -1 ? TRIANGLE : SQUARE;
+    square_point->ids[0] = i0;
+    square_point->ids[1] = i1;
+    square_point->ids[2] = i2;
+    square_point->ids[3] = i3;
+    return square_point;
+}
+
+static square_points_t **create_square_points_list(point_t *points, sphere_t *sphere)
+{
+    square_points_t **square_points = malloc(sizeof(square_points_t*) * 648);
+    int  index = 0;
+
+    for (int i = 1; i < 37; i++) {
+        square_points[index] = create_square_points(0, i, i % 36 + 1, -1);
+        index++;
+    }
+    for (int i = 0; i < 16; i++) {
+        for (int j = 0; j < 36; i++) {
+            int id = 1 + i * 36 + j;
+            square_points[index] = create_square_points(id,
+                                                        id + 1 - (j / 35 * 36),
+                                                        id + 36 + 1 - (j / 35 * 36),
+                                                        id  + 36);
+            index++;
+        }
+    }
+    for (int i = 577; i < 613; i++) {
+        square_points[index] = create_square_points(613, i, i + 1 == 613 ? 577 : i + 1, -1);
+        index++;
+    }
+    return square_points;
 }
 
 square_t **create_squares(point_t **points, sphere_t *sphere)

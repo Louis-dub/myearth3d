@@ -8,6 +8,7 @@
 #ifndef INCLUDED_MY_STRUCT_H
     #define INCLUDED_MY_STRUCT_H
     #include <CSFML/Graphics.h>
+#include <CSFML/Graphics/Types.h>
     #include <CSFML/System.h>
     #include <CSFML/Window.h>
     #include <stdbool.h>
@@ -34,6 +35,11 @@ typedef struct square_s {
     int id_t;
 } square_t;
 
+typedef struct square_points_s {
+    type_square_t type;
+    int ids[4];
+} square_points_t;
+
 typedef struct point_s {
     sfVector3f spherical;
     sfVector3f cartesian;
@@ -45,6 +51,8 @@ typedef struct sphere_s {
     float r;
     point_t **points;
     square_t **squares;
+    square_points_t **square_points;
+    sfVertexArray *vertex;
     sfVector2f angles;
     sfVector3f axes[2];
     float rotation[3][3];
