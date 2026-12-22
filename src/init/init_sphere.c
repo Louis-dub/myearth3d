@@ -17,17 +17,6 @@
 #include "my_functions.h"
 #include "my_struct.h"
 
-static int find_fold(float r1, float r2, float r3, float r4)
-{
-    if (r1 >= r2 && r1 >= r3 && r1 >= r4)
-        return 1;
-    if (r2 >= r3 && r2 >= r4)
-        return 0;
-    if (r3 >= r4)
-        return 1;
-    return 0;
-}
-
 static square_points_t *create_square_points(int i0, int i1, int i2, int i3)
 {
     square_points_t *square_point = malloc(sizeof(square_points_t));

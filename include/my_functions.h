@@ -20,9 +20,6 @@ square_points_t **sort_squares(square_points_t **square_points, int len);
 earth_t *init_earth(void);
 window_t *init_window(void);
 sphere_t *init_sphere(sfVector2u *size, char *filename);
-square_t *init_square(sfVector2i *p1, sfVector2i *p2, sfVector2i *p3, sfVector2i *p4,
-                      int i1, int i2, int i3, int i4, int fold, sphere_t *sphere);
-square_t **create_squares(point_t **points, sphere_t *sphere);
 void init_textures(sphere_t *sphere);
 button_texture_t *load_btn_texture(void);
 button_texture_t *load_btn_maps_text(void);
@@ -31,11 +28,11 @@ button_t *create_button(char *text, button_texture_t *textures, sfVector2f *pos,
 void init_button(button_t *buttons[BTN_COUNT], earth_t *earth);
 menu_t *init_menu(sfFont *font, sfVector2u *w_size, earth_t *earth);
 button_t **init_btn_maps(earth_t *earth);
+sfVertexArray *init_vertex(point_t **points, square_points_t **square_points, sphere_t *sphere);
 
 // free
 void free_earth(earth_t *earth);
 void free_window(window_t *w);
-void free_square(square_t *square);
 void free_sphere(sphere_t *sphere);
 void free_btn_text(button_texture_t *btn_texture);
 void free_button(button_t *btn);
