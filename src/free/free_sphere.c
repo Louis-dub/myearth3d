@@ -16,9 +16,6 @@ void free_sphere(sphere_t *sphere)
     for (int i = 0; i < 614; i++)
         free(sphere->points[i]);
     free(sphere->points);
-    for (int i = 0; i < 648; i++)
-        free_square(sphere->squares[i]);
-    free(sphere->squares);
     for (int i = 0; i < 5; i++)
         sfTexture_destroy(sphere->colors[i].texture);
     free(sphere);

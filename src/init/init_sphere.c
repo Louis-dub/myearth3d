@@ -147,5 +147,6 @@ sphere_t *init_sphere(sfVector2u *size, char *filename)
     init_textures(sphere);
     sphere->square_points = create_square_points_list(sphere->points, sphere);
     init_axes(sphere, size);
+    sphere->vertex_face = init_vertex(sphere->points, sphere->square_points, sphere);
     return sphere;
 }
