@@ -63,9 +63,9 @@ static void mouse_pressed(window_t *w, sphere_t *sphere, earth_t *earth)
     w->coor_mouse_pressed.x = x;
     w->coor_mouse_pressed.y = y;
     for (int i = 0; i < 648; i++) {
-        t = sphere->squares[i]->type == SQUARE ? 4 : 3;
+        t = sphere->square_points[i]->type == SQUARE ? 4 : 3;
         for (int j = 0; j < t; j++) {
-            id = sphere->squares[i]->ids[j];
+            id = sphere->square_points[i]->ids[j];
             if ((sphere->points[id]->screen.x - w->set_view.x) - 10 <= x && (sphere->points[id]->screen.x - w->set_view.x) + 10 >= x &&
                 (sphere->points[id]->screen.y - w->set_view.y) - 10 <= y && (sphere->points[id]->screen.y - w->set_view.y) + 10 >= y) {
                 w->if_mouse_pressed = POINT;
