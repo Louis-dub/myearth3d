@@ -13,19 +13,5 @@
 
 void display_map(sfRenderWindow *w, sphere_t *sphere)
 {
-    int nb_line = 4;
-    sfRenderStates states = sfRenderStates_default;
-
-    if (sphere->squares) {
-        for (int i = 0; i < 648; i++) {
-            states.texture = sphere->colors[sphere->squares[i]->id_t].texture;
-            sfRenderWindow_drawVertexArray(w, sphere->squares[i]->square, &states);
-            if (sphere->squares[i]->type == SQUARE)
-                nb_line = 4;
-            else
-                nb_line = 3;
-            for (int j = 0; j < nb_line; j++)
-                sfRenderWindow_drawVertexArray(w, sphere->squares[i]->lines[j], NULL);
-        }
-    }
+    sfRenderWindow_drawVertexArray(w, sphere->vertex_face, NULL);
 }

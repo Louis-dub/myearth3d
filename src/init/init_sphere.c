@@ -39,7 +39,7 @@ static square_points_t **create_square_points_list(point_t **points, sphere_t *s
         index++;
     }
     for (int i = 0; i < 16; i++) {
-        for (int j = 0; j < 36; i++) {
+        for (int j = 0; j < 36; j++) {
             int id = 1 + i * 36 + j;
             square_points[index] = create_square_points(id,
                                                         id + 1 - (j / 35 * 36),

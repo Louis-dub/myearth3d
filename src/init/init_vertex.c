@@ -57,8 +57,10 @@ static void add_square(square_points_t *square_point, sfVertexArray *vertex, poi
     point_t *p0 = points[square_point->ids[0]];
     point_t *p1 = points[square_point->ids[1]];
     point_t *p2 = points[square_point->ids[2]];
-    point_t *p3 = points[square_point->ids[3]];
-    int fold = find_fold(p0->spherical.x, p1->spherical.x, p2->spherical.x, p3->spherical.x);
+    point_t *p3 = square_point->type == TRIANGLE ? NULL : points[square_point->ids[3]];
+    int fold = square_point->type == SQUARE
+               ? find_fold(p0->spherical.x, p1->spherical.x, p2->spherical.x, p3->spherical.x)
+               : -1;
     
     if (square_point->type == TRIANGLE) {
         sfVertexArray_append(vertex, create_vertex_from_point(p0, sphere, 0));
