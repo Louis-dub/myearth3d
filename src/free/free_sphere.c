@@ -22,6 +22,5 @@ void free_sphere(sphere_t *sphere)
     for (int i = 0; i < 5; i++)
         sfTexture_destroy(sphere->colors[i].texture);
     sfVertexArray_destroy(sphere->vertex_face);
-    sfVertexArray_destroy(sphere->vertex_lines);
     free(sphere);
 }
