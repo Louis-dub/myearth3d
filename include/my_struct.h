@@ -40,7 +40,6 @@ typedef struct sphere_s {
     point_t **points;
     square_points_t **square_points;
     sfVertexArray *vertex_face;
-    sfVertexArray *vertex_lines;
     sfVector2f angles;
     sfVector3f axes[2];
     float rotation[3][3];

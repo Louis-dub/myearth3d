@@ -148,6 +148,5 @@ sphere_t *init_sphere(sfVector2u *size, char *filename)
     sphere->square_points = create_square_points_list(sphere->points, sphere);
     init_axes(sphere, size);
     sphere->vertex_face = init_vertex(sphere->points, sphere->square_points, sphere);
-    sphere->vertex_lines = init_lines(sphere->points, sphere->square_points);
     return sphere;
 }
