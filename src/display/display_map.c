@@ -14,4 +14,5 @@
 void display_map(sfRenderWindow *w, sphere_t *sphere)
 {
     sfRenderWindow_drawVertexArray(w, sphere->vertex_face, NULL);
+    sfRenderWindow_drawVertexArray(w, sphere->vertex_lines, NULL);
 }
