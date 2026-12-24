@@ -6,6 +6,8 @@
 */
 
 #include <CSFML/Graphics.h>
+#include <CSFML/System.h>
+#include <math.h>
 
 #include "enums.h"
 #include "my_functions.h"
@@ -35,49 +37,105 @@ static sfColor get_land_color(sphere_t *sphere,  float r)
     return sphere->colors[4].color;
 }
 
-static sfVertex create_vertex_from_point(point_t *p, sphere_t *sphere, int color)
+static sfVertex create_vertex_from_point(sfVector2i *p, float r, sphere_t *sphere, int color)
 {
     if (color == 0)
         return (sfVertex){
-            (sfVector2f){p->screen.x, p->screen.y},
-            get_land_color(sphere, p->spherical.x)
+            (sfVector2f){p->x, p->y},
+            get_land_color(sphere, r)
         };
     else
         return (sfVertex){
-            (sfVector2f){p->screen.x, p->screen.y},
+            (sfVector2f){p->x, p->y},
             sfBlack
         };
 }
 
-static void add_square(square_points_t *square_point, sfVertexArray *vertex, point_t **points, sphere_t *sphere)
+static float dist(sfVector2i *p1, sfVector2i *p2)
+{
+    float a = p2->x - p1->x;
+    float b = p2->y - p1->y;
+    
+    return sqrtf(a * a + b * b);
+}
+
+static sfVector2f get_center_triange(point_t *p0, point_t *p1, point_t *p2)
+{
+    float a = dist(&p1->screen, &p2->screen); /* côté opposé à p0 */
+    float b = dist(&p0->screen, &p2->screen); /* côté opposé à p1 */
+    float c = dist(&p0->screen, &p1->screen); /* côté opposé à p2 */
+    float sum = a + b + c;
+    sfVector2f in = {0, 0};
+
+    in.x = (a * p0->screen.x + b * p1->screen.x + c * p2->screen.x) / sum;
+    in.y = (a * p0->screen.y + b * p1->screen.y + c * p2->screen.y) / sum;
+    return in;
+}
+
+static sfVector2f get_center_square(point_t *p0, point_t *p1, point_t *p2, point_t *p3)
+{
+    int a = p0->screen.x + p1->screen.x + p2->screen.x + p3->screen.x;
+    int b = p0->screen.y + p1->screen.y + p2->screen.y + p3->screen.y;
+    
+    return (sfVector2f){a / 4.0, b / 4.0};
+}
+
+static void add_square(sfVertexArray *vertex, point_t *points_s[4], sphere_t *sphere, int fold)
+{
+    
+    if (!points_s[3]) {
+        sfVertexArray_append(vertex, create_vertex_from_point(&points_s[0]->screen, points_s[0]->spherical.x, sphere, 0));
+        sfVertexArray_append(vertex, create_vertex_from_point(&points_s[1]->screen, points_s[0]->spherical.x, sphere, 0));
+        sfVertexArray_append(vertex, create_vertex_from_point(&points_s[2]->screen, points_s[0]->spherical.x, sphere, 0));
+    } else {
+        if (fold == 0) {
+            sfVertexArray_append(vertex, create_vertex_from_point(&points_s[1]->screen, points_s[1]->spherical.x, sphere, 0));
+            sfVertexArray_append(vertex, create_vertex_from_point(&points_s[2]->screen, points_s[2]->spherical.x, sphere, 0));
+            sfVertexArray_append(vertex, create_vertex_from_point(&points_s[0]->screen, points_s[0]->spherical.x, sphere, 0));
+            sfVertexArray_append(vertex, create_vertex_from_point(&points_s[3]->screen, points_s[3]->spherical.x, sphere, 0));
+            sfVertexArray_append(vertex, create_vertex_from_point(&points_s[0]->screen, points_s[0]->spherical.x, sphere, 0));
+            sfVertexArray_append(vertex, create_vertex_from_point(&points_s[2]->screen, points_s[2]->spherical.x, sphere, 0));
+        } else {
+            sfVertexArray_append(vertex, create_vertex_from_point(&points_s[0]->screen, points_s[0]->spherical.x, sphere, 0));
+            sfVertexArray_append(vertex, create_vertex_from_point(&points_s[1]->screen, points_s[1]->spherical.x, sphere, 0));
+            sfVertexArray_append(vertex, create_vertex_from_point(&points_s[3]->screen, points_s[3]->spherical.x, sphere, 0));
+            sfVertexArray_append(vertex, create_vertex_from_point(&points_s[2]->screen, points_s[2]->spherical.x, sphere, 0));
+            sfVertexArray_append(vertex, create_vertex_from_point(&points_s[3]->screen, points_s[3]->spherical.x, sphere, 0));
+            sfVertexArray_append(vertex, create_vertex_from_point(&points_s[1]->screen, points_s[1]->spherical.x, sphere, 0));
+        }
+    }
+}
+
+static void add_square_black(square_points_t *square_point, sfVertexArray *vertex, point_t **points, sphere_t *sphere)
 {
     point_t *p0 = points[square_point->ids[0]];
     point_t *p1 = points[square_point->ids[1]];
     point_t *p2 = points[square_point->ids[2]];
     point_t *p3 = square_point->type == TRIANGLE ? NULL : points[square_point->ids[3]];
+    point_t *points_s[4] = {p0, p1, p2, p3};
     int fold = square_point->type == SQUARE
                ? find_fold(p0->spherical.x, p1->spherical.x, p2->spherical.x, p3->spherical.x)
                : -1;
     
     if (square_point->type == TRIANGLE) {
-        sfVertexArray_append(vertex, create_vertex_from_point(p0, sphere, 0));
-        sfVertexArray_append(vertex, create_vertex_from_point(p1, sphere, 0));
-        sfVertexArray_append(vertex, create_vertex_from_point(p2, sphere, 0));
+        sfVertexArray_append(vertex, create_vertex_from_point(&p0->screen, 0.0, sphere, 1));
+        sfVertexArray_append(vertex, create_vertex_from_point(&p1->screen, 0.0, sphere, 1));
+        sfVertexArray_append(vertex, create_vertex_from_point(&p2->screen, 0.0, sphere, 1));
     } else {
         if (fold == 0) {
-            sfVertexArray_append(vertex, create_vertex_from_point(p1, sphere, 0));
-            sfVertexArray_append(vertex, create_vertex_from_point(p2, sphere, 0));
-            sfVertexArray_append(vertex, create_vertex_from_point(p0, sphere, 0));
-            sfVertexArray_append(vertex, create_vertex_from_point(p3, sphere, 0));
-            sfVertexArray_append(vertex, create_vertex_from_point(p0, sphere, 0));
-            sfVertexArray_append(vertex, create_vertex_from_point(p2, sphere, 0));
+            sfVertexArray_append(vertex, create_vertex_from_point(&p1->screen, 0.0, sphere, 1));
+            sfVertexArray_append(vertex, create_vertex_from_point(&p2->screen, 0.0, sphere, 1));
+            sfVertexArray_append(vertex, create_vertex_from_point(&p0->screen, 0.0, sphere, 1));
+            sfVertexArray_append(vertex, create_vertex_from_point(&p3->screen, 0.0, sphere, 1));
+            sfVertexArray_append(vertex, create_vertex_from_point(&p0->screen, 0.0, sphere, 1));
+            sfVertexArray_append(vertex, create_vertex_from_point(&p2->screen, 0.0, sphere, 1));
         } else {
-            sfVertexArray_append(vertex, create_vertex_from_point(p0, sphere, 0));
-            sfVertexArray_append(vertex, create_vertex_from_point(p1, sphere, 0));
-            sfVertexArray_append(vertex, create_vertex_from_point(p3, sphere, 0));
-            sfVertexArray_append(vertex, create_vertex_from_point(p2, sphere, 0));
-            sfVertexArray_append(vertex, create_vertex_from_point(p3, sphere, 0));
-            sfVertexArray_append(vertex, create_vertex_from_point(p1, sphere, 0));
+            sfVertexArray_append(vertex, create_vertex_from_point(&p0->screen, 0.0, sphere, 1));
+            sfVertexArray_append(vertex, create_vertex_from_point(&p1->screen, 0.0, sphere, 1));
+            sfVertexArray_append(vertex, create_vertex_from_point(&p3->screen, 0.0, sphere, 1));
+            sfVertexArray_append(vertex, create_vertex_from_point(&p2->screen, 0.0, sphere, 1));
+            sfVertexArray_append(vertex, create_vertex_from_point(&p3->screen, 0.0, sphere, 1));
+            sfVertexArray_append(vertex, create_vertex_from_point(&p1->screen, 0.0, sphere, 1));
         }
     }
 }
@@ -88,7 +146,7 @@ sfVertexArray *init_vertex(point_t **points, square_points_t **square_points, sp
     
     sfVertexArray_setPrimitiveType(vertex_face, sfTriangles);
     for (int i = 0; i < 648; i++) {
-        add_square(square_points[i], vertex_face, points, sphere);
+        add_square_black(square_points[i], vertex_face, points, sphere);
     }
     return vertex_face;
 }
