@@ -6,9 +6,6 @@
 */
 
 #include <CSFML/Graphics.h>
-#include <CSFML/Graphics/PrimitiveType.h>
-#include <CSFML/Graphics/Types.h>
-#include <CSFML/Graphics/VertexArray.h>
 
 #include "enums.h"
 #include "my_functions.h"
