@@ -29,6 +29,7 @@ void init_button(button_t *buttons[BTN_COUNT], earth_t *earth);
 menu_t *init_menu(sfFont *font, sfVector2u *w_size, earth_t *earth);
 button_t **init_btn_maps(earth_t *earth);
 sfVertexArray *init_vertex(point_t **points, square_points_t **square_points, sphere_t *sphere);
+sfVertexArray *init_lines(point_t **points, square_points_t **square_points);
 
 // free
 void free_earth(earth_t *earth);
