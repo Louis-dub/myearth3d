@@ -169,7 +169,7 @@ sfVertexArray *init_vertex(point_t **points, square_points_t **square_points, sp
     sfVertexArray *vertex_face = sfVertexArray_create();
     
     sfVertexArray_setPrimitiveType(vertex_face, sfTriangles);
-    for (int i = 0; i < 648; i++) {
+    for (int i = 0; i < sphere->nbs[1]; i++) {
         add_square_black(square_points[i], vertex_face, points, sphere);
     }
     return vertex_face;

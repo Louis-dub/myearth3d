@@ -62,7 +62,7 @@ static void mouse_pressed(window_t *w, sphere_t *sphere, earth_t *earth)
     w->if_mouse_pressed = MAP;
     w->coor_mouse_pressed.x = x;
     w->coor_mouse_pressed.y = y;
-    for (int i = 0; i < 648; i++) {
+    for (int i = 0; i < sphere->nbs[1]; i++) {
         t = sphere->square_points[i]->type == SQUARE ? 4 : 3;
         for (int j = 0; j < t; j++) {
             id = sphere->square_points[i]->ids[j];
