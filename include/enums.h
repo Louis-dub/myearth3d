@@ -16,7 +16,8 @@ typedef enum cursor_type_s {
 
 typedef enum button_click_s {
     CREATE_MAP,
-    CREATE_MAP_TITLE,
+    CREATE_LTL_MAP,
+    CREATE_BIG_MAP,
     GO_MENU,
     RESET,
     SAVE,

@@ -22,17 +22,11 @@ typedef struct color_s {
     sfTexture *texture;
 } color_t;
 
-typedef struct square_s {
+typedef struct square_points_s {
     type_square_t type;
-    sfVector2f p[4];
     int ids[4];
-    sfVertex v_square[4];
-    sfVertex v_line[4];
-    sfVertexArray *square;
-    sfVertexArray *lines[4];
     float depth;
-    int id_t;
-} square_t;
+} square_points_t;
 
 typedef struct point_s {
     sfVector3f spherical;
@@ -43,8 +37,10 @@ typedef struct point_s {
 
 typedef struct sphere_s {
     float r;
+    int nbs[3];
     point_t **points;
-    square_t **squares;
+    square_points_t **square_points;
+    sfVertexArray *vertex_face;
     sfVector2f angles;
     sfVector3f axes[2];
     float rotation[3][3];
@@ -87,7 +83,8 @@ typedef struct button_texture_s {
 typedef struct menu_s {
     sfText *title;
     button_t *btn_create;
-    button_t *btn_create_title;
+    button_t *btn_small;
+    button_t *btn_big;
     button_t **btn_maps;
     sfRectangleShape *input;
     sfText *name;

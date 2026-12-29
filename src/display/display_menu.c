@@ -22,8 +22,10 @@ void display_menu(sfRenderWindow *w, menu_t *menu, screen_t screen)
             sfRenderWindow_drawText(w, menu->btn_maps[i]->text, NULL);
         }
     } else {
-        sfRenderWindow_drawSprite(w, menu->btn_create_title->display, NULL);
-        sfRenderWindow_drawText(w, menu->btn_create_title->text, NULL);
+        sfRenderWindow_drawSprite(w, menu->btn_small->display, NULL);
+        sfRenderWindow_drawText(w, menu->btn_small->text, NULL);
+        sfRenderWindow_drawSprite(w, menu->btn_big->display, NULL);
+        sfRenderWindow_drawText(w, menu->btn_big->text, NULL);
         sfRenderWindow_drawRectangleShape(w, menu->input, NULL);
         sfRenderWindow_drawText(w, menu->name, NULL);
     }

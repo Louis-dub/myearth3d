@@ -70,6 +70,6 @@ void apply_rotation(sphere_t *sphere)
     memcpy(sphere->rotation, mfinal, sizeof(mfinal));
     sphere->angles.x = 0.0;
     sphere->angles.y = 0.0;
-    for (int i = 0; i < 614; i++)
+    for (int i = 0; i < sphere->nbs[0]; i++)
         set_cartesian(&sphere->points[i]->cartesian, &sphere->points[i]->rotate_cartesian, sphere);
 }

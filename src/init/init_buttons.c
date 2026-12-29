@@ -100,7 +100,11 @@ void init_button(button_t *buttons[BTN_COUNT], earth_t *earth)
         earth->w->size.x / 2.0,
         earth->w->size.y * 0.25
     }, earth->font, btn_functions[0], MENU);
-    buttons[CREATE_MAP_TITLE] = create_button("CREATE MAP", earth->btn_textures, &(sfVector2f){
+    buttons[CREATE_LTL_MAP] = create_button("SMALL MAP", earth->btn_textures, &(sfVector2f){
+        earth->w->size.x / 2.0,
+        earth->w->size.y * 0.7
+    }, earth->font, btn_functions[0], MENU);
+    buttons[CREATE_BIG_MAP] = create_button("BIG MAP", earth->btn_textures, &(sfVector2f){
         earth->w->size.x / 2.0,
         earth->w->size.y * 0.9
     }, earth->font, btn_functions[0], MENU);

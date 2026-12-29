@@ -20,8 +20,8 @@ static button_t *check_btn_click(earth_t *earth, window_t *w)
     int y = w->event.mouseButton.position.y + w->set_view.y;
     int xb = 0;
     int yb = 0;
-    int start = earth->screen == MENU ? 0 : CREATE ? 1 : 2;
-    int end = earth->screen == EDIT ? BTN_COUNT : CREATE ? 2 : 1;
+    int start = earth->screen == MENU ? 0 : CREATE ? 1 : 3;
+    int end = earth->screen == EDIT ? BTN_COUNT : CREATE ? 3 : 1;
 
     for (int i = start; i < end; i++) {
         xb = earth->buttons[i]->position.x;
@@ -62,12 +62,12 @@ static void mouse_pressed(window_t *w, sphere_t *sphere, earth_t *earth)
     w->if_mouse_pressed = MAP;
     w->coor_mouse_pressed.x = x;
     w->coor_mouse_pressed.y = y;
-    for (int i = 0; i < 648; i++) {
-        t = sphere->squares[i]->type == SQUARE ? 4 : 3;
+    for (int i = 0; i < sphere->nbs[1]; i++) {
+        t = sphere->square_points[i]->type == SQUARE ? 4 : 3;
         for (int j = 0; j < t; j++) {
-            id = sphere->squares[i]->ids[j];
-            if ((sphere->points[id]->screen.x - w->set_view.x) - 10 <= x && (sphere->points[id]->screen.x - w->set_view.x) + 10 >= x &&
-                (sphere->points[id]->screen.y - w->set_view.y) - 10 <= y && (sphere->points[id]->screen.y - w->set_view.y) + 10 >= y) {
+            id = sphere->square_points[i]->ids[j];
+            if ((sphere->points[id]->screen.x - w->set_view.x) - sphere->nbs[2] <= x && (sphere->points[id]->screen.x - w->set_view.x) + sphere->nbs[2] >= x &&
+                (sphere->points[id]->screen.y - w->set_view.y) - sphere->nbs[2] <= y && (sphere->points[id]->screen.y - w->set_view.y) + sphere->nbs[2] >= y) {
                 w->if_mouse_pressed = POINT;
                 w->touch_point = id;
             }

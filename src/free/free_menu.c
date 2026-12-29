@@ -18,5 +18,6 @@ void free_menu(menu_t *menu)
         free_button(menu->btn_maps[i]);
     free(menu->btn_maps);
     sfRectangleShape_destroy(menu->input);
+    sfText_destroy(menu->name);
     free(menu);
 }
