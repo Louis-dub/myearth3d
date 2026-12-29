@@ -114,8 +114,8 @@ static point_t **create_points(float r, sphere_t *sphere, sfVector2u *size, char
             sphere->nbs[1] = 648;
             sphere->nbs[2] = 10;
         } else {
-            sphere->nbs[0] = 1742;
-            sphere->nbs[1] = 1800;
+            sphere->nbs[0] = 2522;
+            sphere->nbs[1] = 2592;
             sphere->nbs[2] = 5;
         }
         points = malloc(sizeof(point_t*) * sphere->nbs[0]);
