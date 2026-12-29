@@ -31,7 +31,8 @@ void replace_menu_element(menu_t *menu, sfVector2u *size)
         size->y * 0.1
     });
     replace_btn(menu->btn_create, size, size->y * 0.25);
-    replace_btn(menu->btn_create_title, size, size->y * 0.9);
+    replace_btn(menu->btn_small, size, size->y * 0.7);
+    replace_btn(menu->btn_big, size, size->y * 0.9);
     sfRectangleShape_setPosition(menu->input, (sfVector2f){
         size->x / 2.0,
         size->y * 0.3

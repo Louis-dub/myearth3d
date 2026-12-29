@@ -83,7 +83,8 @@ typedef struct button_texture_s {
 typedef struct menu_s {
     sfText *title;
     button_t *btn_create;
-    button_t *btn_create_title;
+    button_t *btn_small;
+    button_t *btn_big;
     button_t **btn_maps;
     sfRectangleShape *input;
     sfText *name;
