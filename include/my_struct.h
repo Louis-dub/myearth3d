@@ -37,6 +37,7 @@ typedef struct point_s {
 
 typedef struct sphere_s {
     float r;
+    int nbs[3];
     point_t **points;
     square_points_t **square_points;
     sfVertexArray *vertex_face;

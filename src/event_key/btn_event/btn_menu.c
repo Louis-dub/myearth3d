@@ -25,7 +25,7 @@ void btn_create_map(earth_t *earth, const char *filename)
             earth->screen = EDIT;
             snprintf(tmp, 64, "./maps/%s.earth.txt", earth->filename);
             snprintf(earth->filename, 64, "%s", tmp);
-            earth->sphere = init_sphere(&earth->w->size, NULL);
+            earth->sphere = init_sphere(&earth->w->size, NULL, 1);
         } else {
             earth->menu->title_index = 0;
             earth->filename = malloc(sizeof(char) * 64);
@@ -37,7 +37,7 @@ void btn_create_map(earth_t *earth, const char *filename)
         earth->screen = EDIT;
         earth->filename = malloc(sizeof(char) * 64);
         snprintf(earth->filename, 64, "./maps/%s", filename);
-        earth->sphere = init_sphere(&earth->w->size, earth->filename);
+        earth->sphere = init_sphere(&earth->w->size, earth->filename, -1);
     }
 }
 

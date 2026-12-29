@@ -13,9 +13,9 @@
 void recalculation(window_t *w, sphere_t *sphere)
 {
     sfVertexArray_destroy(sphere->vertex_face);
-    for (int i = 0; i < 614; i++)
+    for (int i = 0; i < sphere->nbs[0]; i++)
         sphere->points[i]->screen = project_iso_point(&sphere->points[i]->rotate_cartesian, sphere, &w->size);
     depth(sphere->square_points, sphere);
-    sphere->square_points = sort_squares(sphere->square_points, 648);
+    sphere->square_points = sort_squares(sphere->square_points, sphere->nbs[1]);
     sphere->vertex_face = init_vertex(sphere->points, sphere->square_points, sphere);
 }

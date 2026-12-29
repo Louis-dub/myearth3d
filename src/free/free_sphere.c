@@ -13,10 +13,10 @@
 
 void free_sphere(sphere_t *sphere)
 {
-    for (int i = 0; i < 614; i++)
+    for (int i = 0; i < sphere->nbs[0]; i++)
         free(sphere->points[i]);
     free(sphere->points);
-    for (int i = 0; i < 648; i++)
+    for (int i = 0; i < sphere->nbs[1]; i++)
         free(sphere->square_points[i]);
     free(sphere->square_points);
     for (int i = 0; i < 5; i++)

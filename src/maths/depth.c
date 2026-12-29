@@ -55,7 +55,7 @@ static void depth_triangle(square_points_t *square_point, point_t **points)
 
 void depth(square_points_t **square_points, sphere_t *sphere)
 {
-    for (int i = 0; i < 648; i++) {
+    for (int i = 0; i < sphere->nbs[1]; i++) {
         if (square_points[i]->type == SQUARE)
             depth_square(square_points[i], sphere->points);
         else

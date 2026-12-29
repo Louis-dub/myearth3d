@@ -71,9 +71,9 @@ static point_t *create_point(float r, float theta, float phi, sphere_t *sphere, 
     return point;
 }
 
-static point_t **create_points(float r, sphere_t *sphere, sfVector2u *size, char *filename)
+static point_t **create_points(float r, sphere_t *sphere, sfVector2u *size, char *filename, int mode)
 {
-    point_t **points = malloc(sizeof(point_t*) * 614);
+    point_t **points = NULL;
     int index = 1;
 
     if (filename) {
@@ -84,26 +84,46 @@ static point_t **create_points(float r, sphere_t *sphere, sfVector2u *size, char
 
         ray[7] = '\0';
         getline(&line, &len, file);
+        if (strcmp(line, "LTL\n") == 0) {
+            sphere->nbs[0] = 614;
+            sphere->nbs[1] = 648;
+            sphere->nbs[2] = 10;
+        } else {
+            sphere->nbs[0] = 1742;
+            sphere->nbs[1] = 1800;
+            sphere->nbs[2] = 5;
+        }
+        points = malloc(sizeof(point_t*) * sphere->nbs[0]);
         getline(&line, &len, file);
         points[0] = create_point(atof(line), 0, 0, sphere, size);
-        for (int i = 1; i < 18; i++) {
+        for (int i = 1; i < 180 / sphere->nbs[2]; i++) {
             getline(&line, &len, file);
-            for (int j = 0; j < 36; j++) {
+            for (int j = 0; j < 360 / sphere->nbs[2]; j++) {
                 memcpy(ray, line + j * 7, 7);
-                points[index] = create_point(atof(ray), i * 10, j * 10, sphere, size);
+                points[index] = create_point(atof(ray), i * sphere->nbs[2], j * sphere->nbs[2], sphere, size);
                 index++;
             }
         }
         getline(&line, &len, file);
-        points[613] = create_point(atof(line), 180, 0, sphere, size);
+        points[sphere->nbs[0] - 1] = create_point(atof(line), 180, 0, sphere, size);
         free(line);
         fclose(file);
     } else {
+        if (mode == 0) {
+            sphere->nbs[0] = 614;
+            sphere->nbs[1] = 648;
+            sphere->nbs[2] = 10;
+        } else {
+            sphere->nbs[0] = 1742;
+            sphere->nbs[1] = 1800;
+            sphere->nbs[2] = 5;
+        }
+        points = malloc(sizeof(point_t*) * sphere->nbs[0]);
         points[0] = create_point(r, 0, 0, sphere, size);
-        points[613] = create_point(r, 180, 0, sphere, size);
-        for (int i = 1; i < 18; i++) {
-            for (int j = 0; j < 36; j++) {
-                points[index] = create_point(r, i * 10, j * 10, sphere, size);
+        points[sphere->nbs[0] - 1] = create_point(r, 180, 0, sphere, size);
+        for (int i = 1; i < 180 / sphere->nbs[2]; i++) {
+            for (int j = 0; j < 360 / sphere->nbs[2]; j++) {
+                points[index] = create_point(r, i * sphere->nbs[2], j * sphere->nbs[2], sphere, size);
                 index++;
             }
         }
@@ -134,7 +154,7 @@ static void set_matrix_identity(float m[3][3])
             m[i][j] = i == j ? 1.0 : 0.0;
 }
 
-sphere_t *init_sphere(sfVector2u *size, char *filename)
+sphere_t *init_sphere(sfVector2u *size, char *filename, int mode)
 {
     sphere_t *sphere = malloc(sizeof(sphere_t));
 
@@ -143,9 +163,11 @@ sphere_t *init_sphere(sfVector2u *size, char *filename)
     sphere->angles.x = 0.0;
     sphere->angles.y = 0.0;
     sphere->zoom = 200;
-    sphere->points = create_points(sphere->r, sphere, size, filename);
+    sphere->points = create_points(sphere->r, sphere, size, filename, mode);
     init_textures(sphere);
-    sphere->square_points = create_square_points_list(sphere->points, sphere);
+    sphere->square_points = sphere->nbs[2] == 10
+                            ? create_square_points_list(sphere->points, sphere)
+                            : create_square_points_list_b(sphere->points, sphere);
     init_axes(sphere, size);
     sphere->vertex_face = init_vertex(sphere->points, sphere->square_points, sphere);
     return sphere;
