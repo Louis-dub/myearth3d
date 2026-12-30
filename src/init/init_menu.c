@@ -96,9 +96,9 @@ static cursor_t *create_cursor(menu_t *menu, sfVector2u *w_size)
     cursor_t *cursor = malloc(sizeof(cursor_t));
 
     cursor->cursor = sfRectangleShape_create();
-    sfRectangleShape_setSize(cursor->cursor, (sfVector2f){10.0, 64.0});
+    sfRectangleShape_setSize(cursor->cursor, (sfVector2f){6.0, 64.0});
     sfRectangleShape_setOrigin(cursor->cursor, (sfVector2f){
-        5.0,
+        3.0,
         32.0,
     });
     sfRectangleShape_setPosition(cursor->cursor, (sfVector2f){
