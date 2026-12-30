@@ -6,6 +6,7 @@
  */
 
 #include <CSFML/Graphics.h>
+#include <CSFML/Graphics/RectangleShape.h>
 #include <stdlib.h>
 
 #include "my_struct.h"
@@ -18,6 +19,8 @@ void free_menu(menu_t *menu)
         free_button(menu->btn_maps[i]);
     free(menu->btn_maps);
     sfRectangleShape_destroy(menu->input);
+    sfRectangleShape_destroy(menu->cursor->cursor);
+    free(menu->cursor);
     sfText_destroy(menu->name);
     free(menu);
 }
