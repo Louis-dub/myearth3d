@@ -8,6 +8,7 @@
 #include <CSFML/Graphics.h>
 #include <CSFML/Window.h>
 
+#include "my_functions.h"
 #include "my_struct.h"
 
 void set_text_pos(sfText *name, sfVector2u *size)
@@ -42,10 +43,14 @@ void create_map_name(earth_t *earth, sfEvent *event)
         earth->filename[earth->menu->title_index] = event->text.unicode;
         earth->menu->title_index++;
         earth->filename[earth->menu->title_index] = '\0';
+        make_white(earth->menu->cursor);
+        sfClock_restart(earth->menu->cursor->clock);
     }
     if (event->key.code == sfKeyBackspace && earth->menu->title_index > 0) {
         earth->menu->title_index--;
         earth->filename[earth->menu->title_index] = '\0';
+        make_white(earth->menu->cursor);
+        sfClock_restart(earth->menu->cursor->clock);
     }
     sfText_setString(earth->menu->name, earth->filename);
     set_text_pos(earth->menu->name, &earth->w->size);
