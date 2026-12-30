@@ -28,7 +28,7 @@ void create_map_name(earth_t *earth, sfEvent *event)
 {
     if (((event->text.unicode >= 97 && event->text.unicode <= 122)
          || event->text.unicode == 95)
-        && earth->menu->title_index < 46) {
+        && earth->menu->title_index < 15) {
         earth->filename[earth->menu->title_index] = event->text.unicode;
         earth->menu->title_index++;
         earth->filename[earth->menu->title_index] = '\0';
