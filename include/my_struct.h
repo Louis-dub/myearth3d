@@ -80,6 +80,11 @@ typedef struct button_texture_s {
     sfTexture *click_text;
 } button_texture_t;
 
+typedef struct cursor_s {
+    sfVector2i pos;
+    sfRectangleShape *cursor;
+} cursor_t;
+
 typedef struct menu_s {
     sfText *title;
     button_t *btn_create;
@@ -89,6 +94,7 @@ typedef struct menu_s {
     sfRectangleShape *input;
     sfText *name;
     int title_index;
+    cursor_t *cursor;
 } menu_t;
 
 typedef struct earth_s {

@@ -6,7 +6,10 @@
 */
 
 #include <CSFML/Graphics.h>
+#include <CSFML/Graphics/RectangleShape.h>
+#include <CSFML/Graphics/Types.h>
 #include <CSFML/System.h>
+#include <CSFML/System/Vector2.h>
 #include <stdlib.h>
 #include <dirent.h>
 #include <string.h>
@@ -91,6 +94,26 @@ static sfRectangleShape *create_input(sfVector2u *w_size)
     return input;
 }
 
+static cursor_t *create_cursor(menu_t *menu, sfVector2u *w_size)
+{
+    cursor_t *cursor = malloc(sizeof(cursor_t));
+    sfFloatRect rect = sfText_getLocalBounds(menu->title);
+
+    cursor->cursor = sfRectangleShape_create();
+    sfRectangleShape_setOrigin(cursor->cursor, (sfVector2f){
+        rect.size.x / 2.0,
+        rect.size.y / 2.0,
+    });
+    sfRectangleShape_setPosition(cursor->cursor, (sfVector2f){
+        w_size->x / 2.0,
+        w_size->y * 0.1
+    });
+    sfRectangleShape_setSize(cursor->cursor, (sfVector2f){20.0, 90.0});
+    sfRectangleShape_setFillColor(cursor->cursor, sfWhite);
+    sfRectangleShape_setOutlineColor(cursor->cursor, sfWhite);
+    return cursor;
+}
+
 menu_t *init_menu(sfFont *font, sfVector2u *w_size, earth_t *earth)
 {
     menu_t *menu = malloc(sizeof(menu_t));
@@ -105,5 +128,6 @@ menu_t *init_menu(sfFont *font, sfVector2u *w_size, earth_t *earth)
     menu->title_index = 0;
     sfText_setFillColor(menu->name, sfWhite);
     sfText_setCharacterSize(menu->name, 40);
+    menu->cursor = create_cursor(menu, w_size);
     return menu;
 }
