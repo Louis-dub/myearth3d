@@ -81,8 +81,11 @@ typedef struct button_texture_s {
 } button_texture_t;
 
 typedef struct cursor_s {
-    sfVector2i pos;
     sfRectangleShape *cursor;
+    sfClock *clock;
+    sfTime time;
+    float second;
+    bool colour;
 } cursor_t;
 
 typedef struct menu_s {
