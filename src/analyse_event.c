@@ -6,7 +6,7 @@
 */
 
 #include <CSFML/Graphics.h>
-#include <CSFML/System/Clock.h>
+#include <CSFML/System.h>
 
 #include "enums.h"
 #include "my_functions.h"
@@ -26,12 +26,16 @@ static void make_transparent(cursor_t *cursor)
     cursor->colour = false;
 }
 
-void event_cursor(cursor_t *cursor, earth_t *eart)
+void event_cursor(cursor_t *cursor, earth_t *earth)
 {
-    if (eart->screen == CREATE) {
+    if (earth->screen == CREATE) {
         cursor->time = sfClock_getElapsedTime(cursor->clock);
         cursor->second = cursor->time.microseconds;
         if (cursor->second > 500000) {
+            if (cursor->colour)
+                make_transparent(cursor);
+            else
+                make_white(cursor);
             sfClock_restart(cursor->clock);
         }
     }

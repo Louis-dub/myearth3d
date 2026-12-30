@@ -6,7 +6,6 @@
 */
 
 #include <CSFML/Graphics.h>
-#include <CSFML/Graphics/RenderWindow.h>
 #include <stddef.h>
 
 #include "my_functions.h"
@@ -28,6 +27,7 @@ int launch_window(void)
             display_button(earth);
         }
         sfRenderWindow_display(earth->w->window);
+        event_cursor(earth->menu->cursor, earth);
     }
     free_earth(earth);
     return 0;

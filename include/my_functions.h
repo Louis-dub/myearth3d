@@ -15,6 +15,8 @@
 int launch_window(void);
 void analyse_event(earth_t *earth, window_t *w);
 square_points_t **sort_squares(square_points_t **square_points, int len);
+void event_cursor(cursor_t *cursor, earth_t *earth);
+void make_white(cursor_t *cursor);
 
 // init
 earth_t *init_earth(void);

@@ -107,6 +107,7 @@ static cursor_t *create_cursor(menu_t *menu, sfVector2u *w_size)
     });
     sfRectangleShape_setFillColor(cursor->cursor, sfWhite);
     sfRectangleShape_setOutlineColor(cursor->cursor, sfWhite);
+    cursor->clock = sfClock_create();
     return cursor;
 }
 
